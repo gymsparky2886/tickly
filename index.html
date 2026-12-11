@@ -344,15 +344,48 @@ body.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 @media (prefers-reduced-motion:reduce){.ring .bar{transition:none}}
 
 /* ===== v17 skin ===== */
+.cfm{background:rgba(8,12,18,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn.tt{display:inline-grid;place-items:center;position:relative;overflow:hidden}
+.btn.tt>.tn,.btn.tt>.ta{grid-area:1/1;text-align:center;white-space:nowrap}
+.btn.tt>.ta{visibility:hidden}
+.btn.tt.armed>.ta{visibility:visible}
+.btn.tt.armed>.tn{visibility:hidden}
+.btn.tt.armed{background:#A32D2D;border-color:#A32D2D;color:#fff}
+.btn.tt::after,#todayMenu button.armed::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.7);transform-origin:left;display:none}
+.btn.tt.armed::after{display:block;animation:ttbar 3s linear forwards;animation-delay:var(--ttd,0ms)}
+@keyframes ttbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+#todayMenu button{position:relative;overflow:hidden}
+#todayMenu button.armed{background:rgba(163,45,45,.14)}
+#todayMenu button.armed b,#todayMenu button.armed small{color:var(--danger)}
+#todayMenu button.armed::after{display:block;background:var(--danger);animation:ttbar 3s linear forwards}
+.setblk{margin:0 0 24px}
+.updbtn{width:100%;height:40px}
+.upd-hint{margin:8px 0 0}
+.acctrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.acctin{min-width:0;font-size:15px}
+.acctin .em{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#signOutBtn{width:128px;height:40px;flex:none}
+#untickBtn.upd::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.utag{margin-left:auto;flex:none;font-size:12px;line-height:1;padding:5px 10px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
+.utag[hidden]{display:none}
+.eitem.dragging{will-change:transform}
+
+html{scroll-padding-top:68px}
+html,body{overflow-x:clip}
+.wrap{padding-top:12px}
+.top{position:sticky;top:0;z-index:30;height:56px;min-height:0;box-sizing:border-box;margin:-4px 0 4px;padding:0;background:var(--bg)}
+.top::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;background:var(--bg);z-index:-1}
+.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:0;height:1px;background:var(--line);opacity:0;transition:opacity .15s}
+body.scrolled .top::after{opacity:1}
 .vibrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px;min-height:40px;font-size:15px}
 .vsw{position:relative;width:46px;height:28px;border-radius:14px;border:1px solid var(--line);background:var(--line);padding:0;flex:none;transition:background-color .18s,border-color .18s}
 .vsw i{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
 .vsw[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
 .vsw[aria-checked="true"] i{transform:translateX(18px)}
 .tools.ed #tSearchBtn,.tools.ed #qaToggle,.tools.ed .tmenu{display:none}
-.tools .ib.donep{display:flex;align-items:center;justify-content:center;width:auto;min-width:72px;padding:0 14px 0 10px;gap:6px;background:var(--accent);color:var(--accent-ink);border-radius:20px;font:500 14px/1 inherit;font-family:inherit}
-.tools .ib.donep svg{width:18px;height:18px}
-.tools .ib.donep:hover{filter:brightness(1.05)}
+.tools .ib.donep{width:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink)}
+.tools .ib.donep svg{width:20px;height:20px;stroke-width:2.4}
+.tools .ib.donep:hover{filter:brightness(1.06)}
 
 .wrap{position:relative}
 .offtag{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:11px;line-height:13px;color:var(--muted);pointer-events:none}
@@ -492,11 +525,10 @@ body.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 <div id="gate" hidden><div class="gbox"><img src="icon.svg" alt=""><h1>Tickly</h1><p>Sign in with Google to open your list on any device.</p><button class="btn primary" type="button" id="signInBtn">Sign in with Google</button><p class="err" id="gateErr" style="margin-top:12px"></p></div></div>
 <div class="wrap">
   <div class="offtag" id="offTag" hidden>Offline, will sync</div>
-  <div class="updbar" id="updBar" role="status" hidden><span>New version ready.</span><span class="ubtns"><button type="button" class="btn small" id="updLater">Later</button><button type="button" class="btn small primary" id="updNow">Update</button></span></div>
   <header class="top">
     <div class="ring" aria-hidden="true"><svg viewBox="0 0 96 96"><circle class="track" cx="48" cy="48" r="40" fill="none" stroke-width="9"/><circle id="bar" class="bar" cx="48" cy="48" r="40" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33"/></svg><div class="num"><b id="ringNum">0/0</b></div></div>
     <div class="date"><h1 id="dateLine">Today</h1><p id="subLine"></p></div>
-    <div class="tools"><button class="ib" id="tSearchBtn" type="button" data-tip="Search" aria-label="Search today’s tasks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="ib" id="qaToggle" type="button" data-tip="Add a task" aria-label="Add a task for today only" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="editBtn" type="button" data-tip="Edit list" aria-label="Edit list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19l-4 1z"/></svg></button><span class="tmenu"><button class="ib" id="untickBtn" type="button" data-tip="More" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button><div class="lmenu" id="todayMenu" role="menu" hidden><div class="mh">Today</div><button type="button" role="menuitem" data-a="eod"><span class="mt"><b>Copy today’s summary</b><small>Copies done, in progress and late tasks.</small></span></button><button type="button" role="menuitem" data-a="early"><span class="mt"><b>End day early</b><small>Unticked tasks count as skipped, not missed.</small></span></button><button type="button" role="menuitem" data-a="off"><span class="mt"><b id="offLbl">Take today off</b><small id="offSub">Hides this list’s tasks for today.</small></span></button><button type="button" role="menuitem" data-a="untick"><span class="mt"><b>Untick all</b><small>Clears today’s ticks in this list.</small></span></button><hr><div class="mh">App</div><button type="button" role="menuitem" data-a="settings"><span class="mt"><b>Settings</b><small>Appearance, backups and export.</small></span></button></div></span></div>
+    <div class="tools"><button class="ib" id="tSearchBtn" type="button" data-tip="Search" aria-label="Search today’s tasks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="ib" id="qaToggle" type="button" data-tip="Add a task" aria-label="Add a task for today only" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="editBtn" type="button" data-tip="Edit list" aria-label="Edit list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19l-4 1z"/></svg></button><span class="tmenu"><button class="ib" id="untickBtn" type="button" data-tip="More" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button><div class="lmenu" id="todayMenu" role="menu" hidden><div class="mh">Today</div><button type="button" role="menuitem" data-a="eod"><span class="mt"><b>Copy today’s summary</b><small>Copies done, in progress and late tasks.</small></span></button><button type="button" role="menuitem" data-a="early"><span class="mt"><b>End day early</b><small>Unticked tasks count as skipped, not missed.</small></span></button><button type="button" role="menuitem" data-a="off"><span class="mt"><b id="offLbl">Take today off</b><small id="offSub">Hides this list’s tasks for today.</small></span></button><button type="button" role="menuitem" data-a="untick"><span class="mt"><b>Untick all</b><small>Clears today’s ticks in this list.</small></span></button><hr><div class="mh">App</div><button type="button" role="menuitem" data-a="settings"><span class="mt"><b>Settings</b><small>Appearance, backups and export.</small></span><span class="utag" id="utag" hidden>Update ready</span></button></div></span></div>
   </header>
   <div class="bar2"><div class="switch" id="switch"></div><div class="fseg" id="fseg" role="radiogroup" aria-label="View"><button type="button" role="radio" data-v="all" aria-checked="true">All</button><button type="button" role="radio" data-v="focus" aria-checked="false">Focus</button></div></div>
   <div class="rems" id="remBar" hidden></div>
@@ -519,6 +551,8 @@ body.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
   </form>
     <section class="panel" id="bkPanel" hidden>
       <h3>Settings</h3>
+<div id="updRow" class="setblk" hidden><button class="btn primary updbtn" type="button" id="updNow">Update now</button><p class="hint upd-hint">A new version is ready. Your list stays as it is.</p></div>
+<div id="acctFoot" class="setblk" hidden><h4 class="sethd">Account</h4><div class="acctrow"><div class="acctin"><div>Signed in</div><div class="em" id="acctName"></div></div><button class="btn tt" type="button" id="signOutBtn"><span class="tn">Sign out</span><span class="ta">Tap again</span></button></div></div>
 <h4 class="sethd">Appearance</h4>
 <div class="themewrap"><div class="themesw" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-th="auto" aria-checked="true">Auto</button><button type="button" role="radio" data-th="light" aria-checked="false">Light</button><button type="button" role="radio" data-th="dark" aria-checked="false">Dark</button></div></div>
 <div id="vibWrap" hidden><h4 class="sethd">Feel</h4>
@@ -537,7 +571,7 @@ body.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 18 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 20 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -675,7 +709,6 @@ body.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
     </section>
     <div id="listCol"><div class="etools"><input class="in" id="eSearch" type="search" placeholder="Search tasks in this list" aria-label="Search tasks in this list" autocomplete="off"><button class="btn" type="button" id="selBtn">Select</button></div><div id="allList"></div></div>
   </div>
-<p class="acct" id="acctFoot" hidden><span id="acctName"></span> · <button class="linkbtn" type="button" id="signOutBtn">Sign out</button></p>
 </div>
 
 <script>
@@ -1259,7 +1292,7 @@ function renderMissed(tv,t){
     f.appendChild(document.createTextNode("Skip all "+list.length+"?"));
     var y=mkBtn("Yes, skip all",false,function(){skipMissed(list)});y.classList.add("danger");f.appendChild(y);
     f.appendChild(mkBtn("No",false,function(){missConfirm=false;render()}));
-  } else f.appendChild(mkBtn("Skip all",false,function(){missConfirm=true;render()}));
+  } else f.appendChild(mkTT("skipall","Skip all",function(){skipMissed(list)}));
   box.appendChild(f);tv.appendChild(box);
 }
 function markLate(m){var r=state.history&&state.history[m.date];if(!r) return;r.late=(r.late||[]).concat([m.id]);save();render()}
@@ -1510,7 +1543,6 @@ function renderEdit(){
       hd.innerHTML='<svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true" fill="currentColor"><circle cx="4" cy="4" r="1.7"/><circle cx="10" cy="4" r="1.7"/><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="4" cy="16" r="1.7"/><circle cx="10" cy="16" r="1.7"/></svg>';
       hd.disabled=items.length<2||!!eQuery;
       hd.addEventListener("pointerdown",function(ev){startDrag(ev,row,list)});
-      hd.addEventListener("lostpointercapture",endDrag);
       hd.addEventListener("keydown",function(ev){
         if(ev.key==="ArrowUp"&&i>0){ev.preventDefault();move(x.id,-1,items);focusHandle(x.id)}
         if(ev.key==="ArrowDown"&&i<items.length-1){ev.preventDefault();move(x.id,1,items);focusHandle(x.id)}
@@ -1532,7 +1564,7 @@ function renderEdit(){
         var no=mkBtn("No",false,function(){confirmId=null;renderEdit()});
         cf.appendChild(yes);cf.appendChild(no);c.appendChild(cf);
       } else {
-        var rm=mkBtn("Remove",false,function(){askConfirm("Delete “"+x.name+"”?","The task is deleted for good. Your automatic backups still have it.","Delete task",function(){remove(x.id)})});rm.classList.add("danger");c.appendChild(rm);
+        var rm=mkTT("rt-"+x.id,"Remove",function(){remove(x.id)});rm.classList.add("danger");c.appendChild(rm);
       }
       if(moveOpen===x.id&&!selMode){var mp=document.createElement("div");mp.className="movepick";mp.appendChild(document.createTextNode("To"));
         var ms=document.createElement("select");ms.className="in";ms.setAttribute("aria-label","Move to list");listsArr().forEach(function(L){if(L.id!==curList){var o=document.createElement("option");o.value=L.id;o.textContent=L.name;ms.appendChild(o)}});mp.appendChild(ms);
@@ -1585,6 +1617,43 @@ function lastDoneInfo(x,t){
 }
 function mkBtn(label,disabled,fn){var b=document.createElement("button");b.type="button";b.className="btn small";b.textContent=label;b.disabled=disabled;b.addEventListener("click",fn);return b}
 
+
+/* ---------- two-tap confirm (3 seconds) ---------- */
+var ttS={key:null,until:0,timer:null};
+function ttMenuOff(b){var sm=b.querySelector("small");if(sm&&b._o!==undefined){sm.textContent=b._o;b._o=undefined}b.style.minHeight=b._h||"";b.classList.remove("armed")}
+function ttClear(){ttS.key=null;clearTimeout(ttS.timer);[].forEach.call(document.querySelectorAll(".btn.tt.armed"),function(b){b.classList.remove("armed")});[].forEach.call(document.querySelectorAll("#todayMenu button.armed"),ttMenuOff)}
+function ttArm(key){ttClear();ttS.key=key;ttS.until=Date.now()+3000;ttS.timer=setTimeout(ttClear,3000)}
+function ttBind(btn,key){
+  if(ttS.key===key&&Date.now()<ttS.until){btn.classList.add("armed");btn.style.setProperty("--ttd","-"+(3000-(ttS.until-Date.now()))+"ms")}
+  btn.addEventListener("click",function(e){
+    if(btn.classList.contains("armed")&&ttS.key===key){ttClear();return}
+    e.stopImmediatePropagation();e.preventDefault();ttArm(key);btn.classList.add("armed");
+  },true)}
+function mkTT(key,label,fn){var b=document.createElement("button");b.type="button";b.className="btn small tt";
+  var n=document.createElement("span");n.className="tn";n.textContent=label;var a=document.createElement("span");a.className="ta";a.textContent="Tap again";
+  b.appendChild(n);b.appendChild(a);b.addEventListener("click",fn);ttBind(b,key);return b}
+function ttMenu(b,ev){var a=b.dataset.a;
+  if(a!=="untick"&&!(a==="early"&&!curSkipIds().length&&!dayEndedToday(curList)&&curOpenIds().length>0)) return false;
+  if(b.classList.contains("armed")&&ttS.key==="m-"+a){ttClear();return false}
+  ev.stopPropagation();ttArm("m-"+a);
+  var sm=b.querySelector("small");b._h=b.style.minHeight;b.style.minHeight=b.getBoundingClientRect().height+"px";if(sm){b._o=sm.textContent;sm.textContent="Tap again to confirm"}
+  b.classList.add("armed");return true}
+
+/* ---------- update indicator ---------- */
+function setUpd(on){var u=$("untickBtn");if(u) u.classList.toggle("upd",!!on);var t=$("utag");if(t) t.hidden=!on;var r=$("updRow");if(r) r.hidden=!on}
+
+/* ---------- back button ---------- */
+function closeTopLayer(){
+  if(!$("cfm").hidden){$("cfmNo").click();return true}
+  if(!$("todayMenu").hidden){closeTodayMenu();return true}
+  if(lmenuOpen){lmenuOpen=false;renderSwitch();return true}
+  if(lform){closeListForm();return true}
+  if(!$("bkPanel").hidden){closeBackups();return true}
+  if(editing){$("editBtn").click();return true}
+  if($("sFold").classList.contains("open")){$("tSearchBtn").click();return true}
+  if($("qaFold").classList.contains("open")){$("qaToggle").click();return true}
+  return false}
+
 /* ---------- drag to reorder ---------- */
 var dragging=null, needRender=false;
 function focusHandle(id,scope){var r=document.querySelector((scope||"#allList")+' [data-id="'+id+'"] .handle');if(r) r.focus()}
@@ -1595,7 +1664,6 @@ function makeHandle(x,items,row,list,scope){
   hd.setAttribute("aria-label","Reorder "+x.name+". Drag, or use the up and down arrow keys.");
   hd.innerHTML=DOTS;hd.disabled=items.length<2;
   hd.addEventListener("pointerdown",function(ev){startDrag(ev,row,list)});
-  hd.addEventListener("lostpointercapture",endDrag);
   hd.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation()});
   hd.addEventListener("keydown",function(ev){
     if(ev.key==="ArrowUp"&&i>0){ev.preventDefault();move(x.id,-1,items);focusHandle(x.id,scope)}
@@ -1607,14 +1675,14 @@ function startDrag(ev,row,list){
   if(ev.button!==0||(ev.currentTarget&&ev.currentTarget.disabled)) return;
   if(dragging) endDrag();
   ev.preventDefault();
-  dragging={row:row,list:list,pid:ev.pointerId};
+  dragging={row:row,list:list,pid:ev.pointerId,y:ev.clientY,grab:ev.clientY-row.getBoundingClientRect().top};
   row.classList.add("dragging");document.body.classList.add("is-dragging");
   try{ev.currentTarget.setPointerCapture(ev.pointerId)}catch(e){}
 }
 function onDragMove(ev){
   if(!dragging||ev.pointerId!==dragging.pid) return;
   ev.preventDefault();
-  var y=ev.clientY, me=dragging.row, list=dragging.list;
+  var y=ev.clientY, me=dragging.row, list=dragging.list;dragging.y=y;
   var rows=[].slice.call(list.children).filter(function(r){return r!==me});
   var before=null;
   for(var k=0;k<rows.length;k++){var b=rows[k].getBoundingClientRect();if(y<b.top+b.height/2){before=rows[k];break}}
@@ -1622,12 +1690,16 @@ function onDragMove(ev){
   if(before){if(me.nextSibling!==before){list.insertBefore(me,before);moved=true}}
   else if(list.lastChild!==me){list.appendChild(me);moved=true}
   if(moved&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){all.forEach(function(r,i){if(r===me) return;var d=p0[i]-r.getBoundingClientRect().top;if(d&&r.animate) r.animate([{transform:"translateY("+d+"px)"},{transform:"none"}],{duration:200,easing:"cubic-bezier(.2,.8,.2,1)"})})}
+  followHeld();
   if(y<70) window.scrollBy(0,-12); else if(y>window.innerHeight-70) window.scrollBy(0,12);
 }
+function followHeld(){var d=dragging;if(!d) return;var me=d.row,lr=d.list.getBoundingClientRect();me.style.transform="none";var r=me.getBoundingClientRect();var want=Math.max(lr.top,Math.min(d.y-d.grab,lr.bottom-r.height));me.style.transform="translateY("+(want-r.top)+"px)"}
+window.addEventListener("scroll",function(){if(dragging) followHeld()},{passive:true});
 function endDrag(ev){
   if(!dragging||(ev&&ev.pointerId!==dragging.pid)) return;
   var list=dragging.list;
-  dragging.row.classList.remove("dragging");document.body.classList.remove("is-dragging");
+  var me0=dragging.row,id0=me0.dataset.id,vis0=me0.getBoundingClientRect().top;me0.style.transform="";
+  me0.classList.remove("dragging");document.body.classList.remove("is-dragging");
   dragging=null;needRender=false;
   var ids=[].map.call(list.children,function(r){return r.dataset.id});
   var byId={};state.tasks.forEach(function(t){byId[t.id]=t});
@@ -1636,6 +1708,9 @@ function endDrag(ev){
   slots.forEach(function(s,k){if(state.tasks[s].id!==ids[k]) changed=true;state.tasks[s]=byId[ids[k]]});
   if(changed) save();
   render();
+  var el0=document.querySelector('.eitem[data-id="'+id0+'"]');
+  if(el0&&el0.animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){var d0=vis0-el0.getBoundingClientRect().top;
+    if(Math.abs(d0)>1){el0.style.position="relative";el0.style.zIndex="2";el0.animate([{transform:"translateY("+d0+"px)"},{transform:"none"}],{duration:200,easing:"cubic-bezier(.2,.8,.2,1)"});setTimeout(function(){el0.style.position="";el0.style.zIndex=""},210)}}
 }
 
 function move(id,dir,items){
@@ -1698,6 +1773,8 @@ function buildSecRadios(sel){
   SECTIONS.forEach(function(s,i){var l=document.createElement("label"),r=document.createElement("input"),sp=document.createElement("span");
     r.type="radio";r.name="sec";r.value=s.id;r.checked=sel?s.id===sel:i===0;sp.textContent=s.name;l.appendChild(r);l.appendChild(sp);box.appendChild(l)});
 }
+function draftHas(){return !!($("fName").value.trim()||$("fNotes").value.trim()||$("fSteps").value.trim()||$("fDue").value)}
+function updDraft(){var c=$("cancelBtn");if(editId){c.hidden=false;c.textContent="Cancel change"}else{c.hidden=!draftHas();c.textContent="Cancel"}}
 function resetForm(){
   applyList();buildSecRadios();
   editId=null;
@@ -1706,7 +1783,7 @@ function resetForm(){
   $("fOnce").min=today();
   $("fDate").min=today();$("fDate").value="";pickedDates=[];renderChips();
   setDays([new Date().getDay()]);
-  $("formTitle").textContent="Add a task to "+curL().name;$("submitBtn").textContent="Add task";$("cancelBtn").hidden=true;
+  $("formTitle").textContent="Add a task to "+curL().name;$("submitBtn").textContent="Add task";$("cancelBtn").hidden=true;$("cancelBtn").textContent="Cancel";
   clearErrs();showFields();
 }
 function setDays(arr){$("fDays").querySelectorAll("input").forEach(function(i){i.checked=arr.indexOf(+i.value)>=0})}
@@ -1730,12 +1807,13 @@ function startChange(id){
   $("fMonthDay").value=r.type==="monthly"&&r.day?r.day:1;
   document.querySelector('input[name="mon"][value="'+(r.type==="monthly"&&r.on==="last"?"last":"day")+'"]').checked=true;
   $("fN").value=r.type==="everyn"?r.every:2;
-  $("formTitle").textContent="Change task";$("submitBtn").textContent="Save changes";$("cancelBtn").hidden=false;
+  $("formTitle").textContent="Change task";$("submitBtn").textContent="Save changes";$("cancelBtn").hidden=false;$("cancelBtn").textContent="Cancel change";
   showFields();renderEdit();
   $("taskForm").scrollIntoView({behavior:"smooth",block:"start"});
   $("fName").focus({preventScroll:true});
 }
 $("cancelBtn").addEventListener("click",function(){resetForm();renderEdit()});
+["fName","fNotes","fSteps","fDue"].forEach(function(id){$(id).addEventListener("input",updDraft);$(id).addEventListener("change",updDraft)});
 
 function intIn(id,min,max){var v=$(id).value.trim();if(!/^\d+$/.test(v)) return null;v=+v;return v>=min&&v<=max?v:null}
 $("taskForm").addEventListener("submit",function(ev){
@@ -1866,7 +1944,7 @@ function renderRems(){
       var yes=mkBtn("Yes, remove",false,function(){withUndo("Removed reminder.",function(){state.reminders=state.reminders.filter(function(x){return x.id!==r.id});remConfirm=null;if(remEdit===r.id){remEdit=null;$("remInput").value="";resetRemForm()}save();render()})});yes.classList.add("danger");
       cf.appendChild(yes);cf.appendChild(mkBtn("No",false,function(){remConfirm=null;renderRems()}));row.appendChild(cf);
     } else {
-      var rm=mkBtn("Remove",false,function(){askConfirm("Delete this reminder?","“"+r.text+"” is deleted for good.","Delete",function(){state.reminders=state.reminders.filter(function(x){return x.id!==r.id});remConfirm=null;if(remEdit===r.id){remEdit=null;$("remInput").value="";resetRemForm()}save();render()})});rm.classList.add("danger");row.appendChild(rm);
+      var rm=mkTT("rr-"+r.id,"Remove",function(){state.reminders=state.reminders.filter(function(x){return x.id!==r.id});remConfirm=null;if(remEdit===r.id){remEdit=null;$("remInput").value="";resetRemForm()}save();render()});rm.classList.add("danger");row.appendChild(rm);
     }
     l.appendChild(row);
   });
@@ -1942,7 +2020,7 @@ function swapFx(){var tv=$("todayView");tv.classList.remove("swap");void tv.offs
 /* ---------- edit icon, tools ---------- */
 var ICO_PENCIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19l-4 1z"/></svg>';
 var ICO_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
-function setEditIcon(){var b=$("editBtn");b.innerHTML=editing?ICO_CHECK+"<span>Done</span>":ICO_PENCIL;b.classList.toggle("donep",!!editing);var tl=document.querySelector(".tools");if(tl) tl.classList.toggle("ed",!!editing);var l=editing?"Done editing":"Edit list";b.setAttribute("aria-label",l);b.setAttribute("data-tip",l)}
+function setEditIcon(){var b=$("editBtn");b.innerHTML=editing?ICO_CHECK:ICO_PENCIL;b.classList.toggle("donep",!!editing);var tl=document.querySelector(".tools");if(tl) tl.classList.toggle("ed",!!editing);var l=editing?"Done editing":"Edit list";b.setAttribute("aria-label",l);b.setAttribute("data-tip",l)}
 function setTools(h){["tSearchBtn","qaToggle","editBtn","untickBtn"].forEach(function(id){$(id).hidden=h});$("fseg").hidden=h}
 [].forEach.call(document.querySelectorAll("#fseg button"),function(b){b.addEventListener("click",function(){if(viewMode===b.dataset.v) return;viewMode=b.dataset.v;focusExtra=0;try{localStorage.setItem("tickly-view",viewMode)}catch(e){}swapFx();render()})});
 
@@ -2006,7 +2084,10 @@ document.querySelectorAll(".tab").forEach(function(b){
 showTab("tasks");
 
 /* ---------- buttons ---------- */
+(function(){var tk=false;function chk(){tk=false;document.body.classList.toggle("scrolled",window.scrollY>6)}
+  window.addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(chk)}},{passive:true});chk()})();
 $("editBtn").addEventListener("click",function(){
+  if(editing&&!editId&&draftHas()&&!window.__discardOk){askConfirm("Discard this draft?","What you typed won’t be saved.","Discard",function(){window.__discardOk=1;$("editBtn").click();window.__discardOk=0},"Keep editing");return}
   editing=!editing;
   document.body.classList.toggle("editing",editing);
   $("editView").hidden=!editing;
@@ -2204,26 +2285,26 @@ function syncTodayMenu(){var off=offToday(curList),ov=dayOverride(curList);
   eb.querySelector("small").textContent=sk?"Brings skipped tasks back as unticked.":"Unticked tasks count as skipped, not missed.";
   document.querySelector('#todayMenu [data-a="untick"]').disabled=!ticksToday().some(function(id){var x=taskById(id);return x&&inList(x)});
 }
-function closeTodayMenu(){$("todayMenu").hidden=true;$("untickBtn").setAttribute("aria-expanded","false")}
+function closeTodayMenu(){ttClear();$("todayMenu").hidden=true;$("untickBtn").setAttribute("aria-expanded","false")}
 document.addEventListener("click",closeTodayMenu);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("todayMenu").hidden){closeTodayMenu();$("untickBtn").focus()}});
 function closeAsk(){$("todayAsk").hidden=true;$("untickBtn").hidden=editing}
 function todayAsk(q,yes,fn){fn();return;var a=$("todayAsk");a.textContent="";a.hidden=false;$("untickBtn").hidden=true;a.appendChild(document.createTextNode(q+" "));
   var y=mkBtn(yes,false,function(){closeAsk();fn()});y.classList.add("danger");a.appendChild(y);
   if(yes!=="OK") a.appendChild(mkBtn("No",false,function(){closeAsk();$("untickBtn").focus()}));y.focus()}
-[].forEach.call(document.querySelectorAll("#todayMenu [data-a]"),function(b){b.addEventListener("click",function(ev){ev.stopPropagation();closeTodayMenu();var a=b.dataset.a;
+[].forEach.call(document.querySelectorAll("#todayMenu [data-a]"),function(b){b.addEventListener("click",function(ev){ev.stopPropagation();if(ttMenu(b,ev)) return;closeTodayMenu();var a=b.dataset.a;
   if(a==="settings"){openBackups();return}
   if(a==="eod"){copyEod();return}
-  if(a==="untick"){askConfirm("Untick all for today?","Clears every tick in "+curL().name+" for today. This can’t be undone.","Untick all",function(){$("untickYes").click()});return}
+  if(a==="untick"){$("untickYes").click();return}
   if(a==="off"){var off=offToday(curList),ov=dayOverride(curList);
-    if(off) todayAsk(ov==="off"?"Go back to a normal workday?":"Work on your day off today?",ov==="off"?"Yes, back to work":"Yes, work today",function(){withUndo(ov==="off"?"Back to a workday.":"Working on your day off.",function(){setDayMode(curList,ov==="off"?null:"work");save();render()})});
-    else todayAsk("Take today off for "+curL().name+"?","Yes, take today off",function(){withUndo("Took today off.",function(){setDayMode(curList,"off");save();render()})});
+    if(off) (function(f){f()})(function(){withUndo(ov==="off"?"Back to a workday.":"Working on your day off.",function(){setDayMode(curList,ov==="off"?null:"work");save();render()})});
+    else (function(f){f()})(function(){withUndo("Took today off.",function(){setDayMode(curList,"off");save();render()})});
     return}
   if(a==="early"){var sk=curSkipIds();
     if(sk.length||dayEndedToday(curList)){withUndo("Resumed your day.",function(){setSkip(skipIds().filter(function(id){return sk.indexOf(id)<0}));setDayEnded(curList,false);save();render()});return}
     var open=curOpenIds();
     if(!open.length){todayAsk("Nothing left to skip. End your day anyway?","Yes, end my day",function(){withUndo("Ended the day early.",function(){setDayEnded(curList,true);save();render()})});return}
-    todayAsk("Mark "+open.length+" unticked task"+(open.length===1?"":"s")+" as skipped?","Yes, end my day",function(){withUndo("Ended the day early. "+open.length+" skipped.",function(){setSkip(skipIds().concat(open));setDayEnded(curList,true);save();render()})})}
+    (function(f){f()})(function(){withUndo("Ended the day early. "+open.length+" skipped.",function(){setSkip(skipIds().concat(open));setDayEnded(curList,true);save();render()})})}
 })});
 var TH_KEY="daily-checklist-theme";
 function cachedTheme(){try{var v=localStorage.getItem(TH_KEY);return v==="light"||v==="dark"?v:"auto"}catch(e){return "auto"}}
@@ -2236,7 +2317,7 @@ document.querySelectorAll(".themesw button").forEach(function(b,i,all){
   b.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=all[(i+(e.key==="ArrowRight"?1:all.length-1))%all.length];n.click();n.focus()}});
 });
 var cfmFn=null,cfmBack=null;
-function askConfirm(title,text,yes,fn){cfmFn=fn;cfmBack=document.activeElement;$("cfmT").textContent=title;$("cfmP").textContent=text;$("cfmYes").textContent=yes;$("cfm").hidden=false;$("cfmNo").focus()}
+function askConfirm(title,text,yes,fn,no){$("cfmNo").textContent=no||"Cancel";cfmFn=fn;cfmBack=document.activeElement;$("cfmT").textContent=title;$("cfmP").textContent=text;$("cfmYes").textContent=yes;$("cfm").hidden=false;$("cfmNo").focus()}
 function closeCfm(){$("cfm").hidden=true;cfmFn=null;if(cfmBack&&cfmBack.focus){try{cfmBack.focus()}catch(e){}}}
 $("cfmNo").addEventListener("click",function(){var c=impPending;closeCfm();if(c){impPending=null;renderImp()}});
 $("cfmYes").addEventListener("click",function(){var f=cfmFn;$("cfm").hidden=true;cfmFn=null;if(f) f()});
@@ -2297,17 +2378,29 @@ if(window.__sa){
     if(manual) $("updMsg").textContent="Checking…";
     fetch("index.html?_="+now,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
       var m=/class="appver">Version (\d+)/.exec(t),v=m?+m[1]:0;
-      if(v>curVer){$("updBar").hidden=false;if(manual) $("updMsg").textContent="A new version is ready. Tap Update at the top."}
+      if(v>curVer){setUpd(true);if(manual) $("updMsg").textContent="A new version is ready. Tap Update now at the top of Settings."}
       else if(manual) $("updMsg").textContent="You’re on the latest version."
     }).catch(function(){if(manual) $("updMsg").textContent="Couldn’t check. Are you online?"});
   }
   $("updCheck").addEventListener("click",function(){checkUpdate(true)});
   $("updNow").addEventListener("click",function(){location.reload()});
-  $("updLater").addEventListener("click",function(){$("updBar").hidden=true});
   document.addEventListener("visibilitychange",function(){if(!document.hidden){checkUpdate(false);if(dirty&&navigator.onLine) flush()}});
   setTimeout(function(){checkUpdate(false)},2500);
 }
 
+if(window.__sa){
+  ttBind($("signOutBtn"),"signout");
+  if(window.history&&history.pushState){
+    var leaving=false;
+    try{history.replaceState({tk:"root"},"");history.pushState({tk:"guard"},"")}catch(e){}
+    window.addEventListener("popstate",function(){
+      if(leaving) return;
+      try{history.pushState({tk:"guard"},"")}catch(e){}
+      if(closeTopLayer()) return;
+      askConfirm("Exit Tickly?","Your list is saved.","Exit",function(){leaving=true;try{window.close()}catch(e){}history.go(-1);setTimeout(function(){history.back()},60)},"Stay");
+    });
+  }
+}
 resetForm();
 resetRemForm();
 start();
@@ -2357,7 +2450,7 @@ let opened=false;
 onAuthStateChanged(auth,u=>{
 if(u){
 $("gate").hidden=true;
-$("acctName").textContent="Signed in as "+(u.email||u.displayName||"you");$("acctFoot").hidden=false;
+$("acctName").textContent=(u.email||u.displayName||"you");$("acctFoot").hidden=false;
 if(!opened){opened=true;window.__fbResolve(api)}
 }else{
 if(opened){location.reload();return}
