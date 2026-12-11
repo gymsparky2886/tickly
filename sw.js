@@ -1,7 +1,7 @@
 /* Tickly service worker: lets the app open offline.
    Your own files: network first (so an updated index.html shows up), cache as the offline fallback.
    Firebase library and fonts: cached after the first visit. */
-const V = "tickly-v20";
+const V = "tickly-v21";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./firebase-config.js"];
 
 self.addEventListener("install", (e) => {
