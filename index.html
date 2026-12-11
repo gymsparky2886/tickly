@@ -400,7 +400,7 @@ body.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 <div class="err" id="eBk"></div>
 <div class="okmsg" id="okBk"></div>
 <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 15</p>
+<p class="appver">Version 16</p>
 </section>
 <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -771,7 +771,9 @@ if(arr.length>=x.steps.length){toggle(x.id,true);return}
 var on=ticksToday().indexOf(x.id)>=0;
 if(on){var ids=ticksToday().slice();ids.splice(ids.indexOf(x.id),1);state.ticks={date:today(),ids:ids}}
 var st=startedToday();
-if(arr.length&&st.indexOf(x.id)<0) state.started=st.concat([x.id]);
+if(arr.length&&st.indexOf(x.id)<0){state.started=st.concat([x.id]);x.stepAuto=today()}
+  if(!arr.length&&x.stepAuto===today()&&st.indexOf(x.id)>=0) state.started=st.filter(function(z){return z!==x.id});
+  if(!arr.length) delete x.stepAuto;
 save();render();
 }
 function dueMin(s){var m=/^(\d\d):(\d\d)$/.exec(s||"");return m?(+m[1])*60+(+m[2]):null}
@@ -788,7 +790,7 @@ return {late:true,text:"Due "+short(endD)+", "+due+", late by "+fmtLate((dayNum(
 var late=!done&&nowMin()>dm,by=nowMin()-dm;
 return {late:late,text:"Due "+due+(late?", late by "+fmtLate(by):"")};
 }
-function toggleStart(id){var tk0=taskById(id);if(tk0) tk0.touched=today();
+function toggleStart(id){var tk0=taskById(id);if(tk0){tk0.touched=today();delete tk0.stepAuto}
 var t=today(), st=startedToday().slice(), i=st.indexOf(id);
 if(i<0) st.push(id); else st.splice(i,1);
 state.started=st;var runS=carryRun(id);runS.forEach(function(k){var r=state.history[k];if(!r) return;r.skip=Array.isArray(r.skip)?r.skip:[];var p=r.skip.indexOf(id);if(i>=0&&p<0&&ticksToday().indexOf(id)<0) r.skip.push(id);if(i<0&&p>=0) r.skip.splice(p,1)});
@@ -1892,21 +1894,14 @@ start();
 })();
 </script>
 <script type="module">
-/* ====== PASTE YOUR FIREBASE SETTINGS HERE (setup guide, step 5) ====== */
-const firebaseConfig = {
-  apiKey: "AIzaSyAf5rqSsdn-zTMi98F27smGA5Q4pyStRiw",
-  authDomain: "fel-checklist.firebaseapp.com",
-  projectId: "fel-checklist",
-  storageBucket: "fel-checklist.firebasestorage.app",
-  messagingSenderId: "227217087879",
-  appId: "1:227217087879:web:1abe04e1af72b671260722"
-};
-/* ====== END OF SETTINGS ====== */
+/* Firebase settings live in firebase-config.js (upload it once, never change it again) */
+let firebaseConfig={};
+try{const m=await import("./firebase-config.js");firebaseConfig=m.default||m.firebaseConfig||{}}catch(e){}
 const $=id=>document.getElementById(id);
-const configured=!Object.values(firebaseConfig).some(v=>!v||String(v).indexOf("PASTE")===0);
+const configured=["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId"].every(k=>firebaseConfig[k]&&String(firebaseConfig[k]).indexOf("PASTE")!==0);
 if(!configured){
 window.__fbResolve(null);
-setTimeout(()=>{const n=$("storageNote");n.textContent="Setup isn’t finished: paste your Firebase settings into index.html (setup guide, step 5). Until then, your list saves in this browser only.";n.hidden=false},100);
+setTimeout(()=>{const n=$("storageNote");n.textContent="Setup isn’t finished: put your Firebase settings in firebase-config.js (setup guide, step 5). Until then, your list saves in this browser only.";n.hidden=false},100);
 }else{
 let F;
 try{
