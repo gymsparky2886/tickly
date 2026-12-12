@@ -3,7 +3,7 @@
    The app asks the server about updates (index.html?_=) and only saves the new page when you tap Update now (index.html?apply=).
    Other files of yours: network first, cache as the offline fallback.
    Firebase library and fonts: cached after the first visit. */
-const V = "tickly-v25";
+const V = "tickly-v26";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./firebase-config.js"];
 
 const isPage = (u) => /\/(index\.html)?$/.test(u.pathname);

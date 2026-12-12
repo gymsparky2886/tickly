@@ -255,7 +255,7 @@ textarea.in{min-height:76px;resize:vertical;line-height:1.45}
 /* due times */
 .due{display:block;width:fit-content;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-top:4px;color:var(--muted);font-variant-numeric:tabular-nums}
 .due.late{color:var(--danger);border-color:var(--danger)}
-.item.lateitem{box-shadow:inset 3px 0 0 var(--danger)}
+.item.lateitem{box-shadow:none}
 /* quick add */
 .qa{display:flex;gap:8px;margin-bottom:4px}
 .qa .in{flex:1 1 auto}
@@ -639,7 +639,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 25 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 26 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -2609,12 +2609,16 @@ if(window.__sa){
   ttBind($("signOutBtn"),"signout");
   if(window.history&&history.pushState){
     var leaving=false;
-    try{history.replaceState({tk:"root"},"");history.pushState({tk:"guard"},"")}catch(e){}
+    function hn(){var st=history.state;return (st&&st.n)||0}
+    function topUp(){try{var n=hn();while(n<4){n++;history.pushState({tk:"guard",n:n},"")}}catch(e){}}
+    try{history.replaceState({tk:"root",n:0},"");history.pushState({tk:"guard",n:1},"")}catch(e){}
+    /* Android drops history entries made without a tap, so extra guard entries are added on taps (never inside Back) */
+    document.addEventListener("pointerdown",topUp,true);
     window.addEventListener("popstate",function(){
       if(leaving) return;
-      try{history.pushState({tk:"guard"},"")}catch(e){}
+      if(hn()===0){try{history.pushState({tk:"guard",n:1},"")}catch(e){}}
       if(closeTopLayer()) return;
-      askConfirm("Exit Tickly?","Your list is saved.","Exit",function(){leaving=true;try{window.close()}catch(e){}history.go(-1);setTimeout(function(){history.back()},60)},"Stay");
+      askConfirm("Exit Tickly?","Your list is saved.","Exit",function(){var n=hn();leaving=true;try{window.close()}catch(e){}history.go(-(n+1));setTimeout(function(){history.back()},60)},"Stay");
     });
   }
 }
