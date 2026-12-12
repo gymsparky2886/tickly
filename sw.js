@@ -1,9 +1,9 @@
 /* Tickly service worker: lets the app open offline.
-   The app page (index.html): a fresh launch opens the saved copy, so a new version never swaps in by itself; a reload while the app is open fetches the latest.
+   The app page (index.html): it always opens the saved copy, so a new version never swaps in by itself.
    The app asks the server about updates (index.html?_=) and only saves the new page when you tap Update now (index.html?apply=).
    Other files of yours: network first, cache as the offline fallback.
    Firebase library and fonts: cached after the first visit. */
-const V = "tickly-v26";
+const V = "tickly-v27";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./firebase-config.js"];
 
 const isPage = (u) => /\/(index\.html)?$/.test(u.pathname);
@@ -46,19 +46,15 @@ self.addEventListener("fetch", (e) => {
         return;
       }
       e.respondWith((async () => {
-        const cache = await caches.open(V);
-        const hit = await caches.match("./index.html", { ignoreSearch: true });
-        // A reload while the app is already open means "get the latest" (the old Update now button just reloads).
-        // A fresh launch opens the saved copy, so nothing changes until you decide.
-        let open = false;
-        if (req.mode === "navigate") { try { open = (await self.clients.matchAll({ type: "window" })).length > 0; } catch (err) {} }
-        if (!hit || open) {
-          try {
-            const res = await fetch(req);
-            if (res && res.ok) { await cache.put("./index.html", res.clone()); await cache.put("./", res.clone()); return res; }
-          } catch (err) {}
-        }
-        return hit || fetch(req);
+        // Always the saved copy: a new version never appears by itself, however the app is opened.
+        const mine = await caches.open(V);
+        const hit = (await mine.match("./index.html")) || (await caches.match("./index.html", { ignoreSearch: true }));
+        if (hit) return hit;
+        try {
+          const res = await fetch(req);
+          if (res && res.ok) { await mine.put("./index.html", res.clone()); await mine.put("./", res.clone()); }
+          return res;
+        } catch (err) { return fetch(req); }
       })());
       return;
     }
