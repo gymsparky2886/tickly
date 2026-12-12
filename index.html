@@ -188,6 +188,11 @@ textarea.in{min-height:76px;resize:vertical;line-height:1.45}
 .lmenu button:disabled{opacity:.45;cursor:default}
 .skip{display:inline-block;margin-top:3px;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px}
 .item.skipped .tn{color:var(--muted)}
+.item.skipped{cursor:default}
+.item.skipped .t{opacity:.62}
+.item.skipped input{opacity:.4;pointer-events:none;cursor:default}
+.item.skipped .step{pointer-events:none}
+.item.skipped .steps,.item.skipped .sprog{opacity:.55}
 .st-skip{color:var(--muted)}
 .offhint{font-size:12px;color:var(--muted);margin-left:2px}
 
@@ -671,7 +676,7 @@ body.scrolled .top::after{opacity:1}
   <header class="top">
     <div class="ring" aria-hidden="true"><svg viewBox="0 0 96 96"><circle class="track" cx="48" cy="48" r="40" fill="none" stroke-width="9"/><circle id="bar" class="bar" cx="48" cy="48" r="40" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33"/></svg><div class="num"><b id="ringNum">0/0</b></div></div>
     <div class="date"><h1 id="dateLine">Today</h1><p id="subLine"></p></div>
-    <div class="tools"><button class="ib" id="tSearchBtn" type="button" data-tip="Search" aria-label="Search today’s tasks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="ib" id="qaToggle" type="button" data-tip="Add a task" aria-label="Add a task for today only" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="editBtn" type="button" data-tip="Edit list" aria-label="Edit list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19l-4 1z"/></svg></button><span class="tmenu"><button class="ib" id="untickBtn" type="button" data-tip="More" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><i class="udot" aria-hidden="true"></i></button><div class="lmenu" id="todayMenu" role="menu" hidden><div class="mh">Today</div><button type="button" role="menuitem" data-a="eod"><span class="mt"><b>Copy today’s summary</b><small>Copies done, in progress and late tasks.</small></span></button><button type="button" role="menuitem" data-a="early"><span class="mt"><b>End day early</b><small>Unticked tasks count as skipped, not missed.</small></span></button><button type="button" role="menuitem" data-a="off"><span class="mt"><b id="offLbl">Take today off</b><small id="offSub">Hides this list’s tasks for today.</small></span></button><button type="button" role="menuitem" data-a="untick"><span class="mt"><b>Untick all</b><small>Clears today’s ticks in this list.</small></span></button><hr><div class="mh">App</div><button type="button" role="menuitem" data-a="settings"><span class="mt"><b>Settings</b><small>Appearance, backups and export.</small></span><span class="utag" id="utag" hidden>Update ready</span></button></div></span></div>
+    <div class="tools"><button class="ib" id="tSearchBtn" type="button" data-tip="Search" aria-label="Search today’s tasks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="ib" id="qaToggle" type="button" data-tip="Add a task" aria-label="Add a task for today only" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="editBtn" type="button" data-tip="Edit list" aria-label="Edit list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19l-4 1z"/></svg></button><span class="tmenu"><button class="ib" id="untickBtn" type="button" data-tip="More" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><i class="udot" aria-hidden="true"></i></button><div class="lmenu" id="todayMenu" role="menu" hidden><div class="mh">Today</div><button type="button" role="menuitem" data-a="early"><span class="mt"><b>End day early</b><small>Unticked tasks count as skipped, not missed.</small></span></button><button type="button" role="menuitem" data-a="off"><span class="mt"><b id="offLbl">Take today off</b><small id="offSub">Hides this list’s tasks for today.</small></span></button><button type="button" role="menuitem" data-a="untick"><span class="mt"><b>Untick all</b><small>Clears today’s ticks in this list.</small></span></button><hr><div class="mh">App</div><button type="button" role="menuitem" data-a="settings"><span class="mt"><b>Settings</b><small>Appearance, backups and export.</small></span><span class="utag" id="utag" hidden>Update ready</span></button></div></span></div>
   </header>
   <div class="bar2"><div class="switch" id="switch"></div><div class="fseg" id="fseg" role="radiogroup" aria-label="View"><button type="button" role="radio" data-v="all" aria-checked="true">All</button><button type="button" role="radio" data-v="focus" aria-checked="false">Focus</button></div></div>
   <div class="rems" id="remBar" hidden></div>
@@ -714,7 +719,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 30 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 31 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -1346,6 +1351,7 @@ function render(){
         var skd=!on&&skipIds().indexOf(x.id)>=0;var lab=document.createElement("label");lab.className="item"+(on?" done":"")+(skd?" skipped":"");
         var cb=document.createElement("input");cb.type="checkbox";cb.checked=on;
         cb.addEventListener("change",function(){toggle(x.id,cb.checked)});
+        if(skd){cb.disabled=true;cb.tabIndex=-1;lab.addEventListener("click",function(e){if(e.target.closest("a,.more,.notes")) return;e.preventDefault()})}
         var sp=document.createElement("span");sp.className="t";
         var tn=document.createElement("span");tn.className="tn";if(x.pin){var pn=document.createElement("span");pn.className="pin";pn.textContent="★";pn.setAttribute("aria-label","Pinned");tn.appendChild(pn)}tn.appendChild(document.createTextNode(x.name));sp.appendChild(tn);if(skd){var sk0=document.createElement("small");sk0.className="skip";sk0.textContent="Skipped";sp.appendChild(sk0)}
         if(singleDay(x,t)||((!isDue(x,t)||offToday(x.list||"work"))&&doTodayIds().indexOf(x.id)>=0)){var tg=document.createElement("small");tg.className="tonly";tg.textContent="Today only";sp.appendChild(tg)}
@@ -1831,7 +1837,7 @@ function mkTT(key,label,fn){var b=document.createElement("button");b.type="butto
   var n=document.createElement("span");n.className="tn";n.textContent=label;var a=document.createElement("span");a.className="ta";a.textContent="Tap again";
   b.appendChild(n);b.appendChild(a);b.addEventListener("click",fn);ttBind(b,key);return b}
 function ttMenu(b,ev){var a=b.dataset.a;
-  if(a!=="untick"&&!(a==="early"&&!curSkipIds().length&&!dayEndedToday(curList)&&curOpenIds().length>0)) return false;
+  if(a!=="untick"&&!(a==="early"&&!dayEndedToday(curList)&&curOpenIds().length>0)) return false;
   if(b.classList.contains("armed")&&ttS.key==="m-"+a){ttClear();return false}
   ev.stopPropagation();ttArm("m-"+a);
   var sm=b.querySelector("small");b._h=b.style.minHeight;b.style.minHeight=b.getBoundingClientRect().height+"px";if(sm){b._o=sm.textContent;sm.textContent="Tap again to confirm"}
@@ -2316,7 +2322,7 @@ function setTools(h){["tSearchBtn","qaToggle","editBtn","untickBtn"].forEach(fun
 
 
 /* ---------- copy for EOD ---------- */
-function copyEod(){
+function eodText(){
   var t=today(),tk=ticksToday(),sk=skipIds(),st=startedToday(),L=[];
   var due=state.tasks.filter(function(x){return inList(x)&&(isDue(x,t)||st.indexOf(x.id)>=0||tk.indexOf(x.id)>=0)});
   var done=due.filter(function(x){return tk.indexOf(x.id)>=0}),skipped=due.filter(function(x){return tk.indexOf(x.id)<0&&sk.indexOf(x.id)>=0}),
@@ -2326,8 +2332,19 @@ function copyEod(){
   function blk(h,a){if(a.length){L.push(h+" ("+a.length+")");a.forEach(function(x){L.push("- "+x.name)});L.push("")}}
   L.push(curL().name+", "+t);L.push("");
   blk("Done",done);blk("In progress",prog);blk("Late",late);blk("Skipped",skipped);blk("Not done",open);
-  var txt=L.join("\n").replace(/\n+$/,"");
-  function ok(){var m=$("subLine");var old=m.textContent,oc=m.className;m.textContent="Summary copied";m.className="prog";setTimeout(function(){render()},1600)}
+  return L.join("\n").replace(/\n+$/,"");
+}
+function pastText(d){
+  var r=recL((state.history||{})[d]),L=[],g={done:[],prog:[],late:[],skip:[],miss:[]};
+  r.due.forEach(function(x){var k=r.done.indexOf(x.id)>=0?"done":r.skip.indexOf(x.id)>=0?"skip":r.late.indexOf(x.id)>=0?"late":r.prog.indexOf(x.id)>=0?"prog":"miss";g[k].push(x.n)});
+  function blk(h,a){if(a.length){L.push(h+" ("+a.length+")");a.forEach(function(n){L.push("- "+n)});L.push("")}}
+  L.push(curL().name+", "+d);L.push("");
+  blk("Done",g.done);blk("In progress",g.prog);blk("Late",g.late);blk("Skipped",g.skip);blk("Missed",g.miss);
+  return L.join("\n").replace(/\n+$/,"");
+}
+function copyDay(d,btn){
+  var txt=d===today()?eodText():pastText(d);
+  function ok(){if(!btn) return;btn.textContent="Copied";setTimeout(function(){if(btn.isConnected) btn.textContent="Copy summary"},1600)}
   function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(ta)}
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok).catch(fallback); else fallback();
 }
@@ -2469,7 +2486,8 @@ function fillPanel(fade){
     var r=recL(h[d]),st=dayStats(h[d]);
     if(!r.due.length){right=offOnDay(curList,d,h[d])?"Day off":"No record";var m3=document.createElement("p");m3.className="calmsg";m3.textContent=offOnDay(curList,d,h[d])?"Day off.":"No record for this day.";sc.appendChild(m3)}
     else{right=st.done+" of "+st.total+" done";sc.appendChild(groupedRec(r.due,r.done,r.late,r.prog,d===t,r.skip))}
-    ft.textContent=d===t?"Tick today’s tasks on the main list":"Past days are read only";
+    if(r.due.length){var cb2=document.createElement("button");cb2.type="button";cb2.className="btn";cb2.textContent="Copy summary";cb2.addEventListener("click",function(){copyDay(d,cb2)});ft.appendChild(cb2)}
+    else ft.textContent=d===t?"Tick today’s tasks on the main list":"Past days are read only";
   }
   $("calPh").textContent=ttl;$("calPe").textContent=right;
   if(fade&&sc.animate&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)) sc.animate([{opacity:0},{opacity:1}],{duration:140,easing:"ease-out"});
@@ -2711,7 +2729,7 @@ function curSkipIds(){return skipIds().filter(function(id){var x=taskById(id);re
 function syncTodayMenu(){var off=offToday(curList),ov=dayOverride(curList);
   $("offLbl").textContent=off?(ov==="off"?"Back to workday":"Work today anyway"):"Take today off";
   $("offSub").textContent=off?"Shows this list’s tasks again.":"Hides this list’s tasks for today.";
-  var eb=document.querySelector('#todayMenu [data-a="early"]'),sk=(curSkipIds().length||dayEndedToday(curList))?1:0;
+  var eb=document.querySelector('#todayMenu [data-a="early"]'),sk=dayEndedToday(curList)?1:0;
   eb.querySelector("b").textContent=sk?"Resume my day":"End day early";
   eb.querySelector("small").textContent=sk?"Brings skipped tasks back as unticked.":"Unticked tasks count as skipped, not missed.";
   document.querySelector('#todayMenu [data-a="untick"]').disabled=!ticksToday().some(function(id){var x=taskById(id);return x&&inList(x)});
@@ -2725,14 +2743,13 @@ function todayAsk(q,yes,fn){fn();return;var a=$("todayAsk");a.textContent="";a.h
   if(yes!=="OK") a.appendChild(mkBtn("No",false,function(){closeAsk();$("untickBtn").focus()}));y.focus()}
 [].forEach.call(document.querySelectorAll("#todayMenu [data-a]"),function(b){b.addEventListener("click",function(ev){ev.stopPropagation();if(ttMenu(b,ev)) return;closeTodayMenu();var a=b.dataset.a;
   if(a==="settings"){openBackups();return}
-  if(a==="eod"){copyEod();return}
   if(a==="untick"){$("untickYes").click();return}
   if(a==="off"){var off=offToday(curList),ov=dayOverride(curList);
     if(off) (function(f){f()})(function(){withUndo(ov==="off"?"Back to a workday.":"Working on your day off.",function(){setDayMode(curList,ov==="off"?null:"work");save();render()})});
     else (function(f){f()})(function(){withUndo("Took today off.",function(){setDayMode(curList,"off");save();render()})});
     return}
   if(a==="early"){var sk=curSkipIds();
-    if(sk.length||dayEndedToday(curList)){withUndo("Resumed your day.",function(){setSkip(skipIds().filter(function(id){return sk.indexOf(id)<0}));setDayEnded(curList,false);save();render()});return}
+    if(dayEndedToday(curList)){withUndo("Resumed your day.",function(){setSkip(skipIds().filter(function(id){return sk.indexOf(id)<0}));setDayEnded(curList,false);save();render()});return}
     var open=curOpenIds();
     if(!open.length){todayAsk("Nothing left to skip. End your day anyway?","Yes, end my day",function(){withUndo("Ended the day early.",function(){setDayEnded(curList,true);save();render()})});return}
     (function(f){f()})(function(){withUndo("Ended the day early. "+open.length+" skipped.",function(){setSkip(skipIds().concat(open));setDayEnded(curList,true);save();render()})})}
