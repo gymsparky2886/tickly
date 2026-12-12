@@ -639,7 +639,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 27 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 28 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -930,7 +930,8 @@ function hideUndo(){undoSnap=null;clearTimeout(undoTimer);$("undoBar").hidden=tr
 function withUndo(msg,fn){fn()}
 
 /* ---------- safe merge of two devices (three-way: base, mine, theirs) ---------- */
-function same3(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function canon(v){if(Array.isArray(v)) return v.map(canon);if(v&&typeof v==="object"){var o={};Object.keys(v).sort().forEach(function(k){o[k]=canon(v[k])});return o}return v}
+function same3(a,b){return JSON.stringify(canon(a))===JSON.stringify(canon(b))}
 function setM(b,l,r){b=Array.isArray(b)?b:[];l=Array.isArray(l)?l:[];r=Array.isArray(r)?r:[];
   var add=l.filter(function(x){return b.indexOf(x)<0}),rem=b.filter(function(x){return l.indexOf(x)<0});
   var out=r.filter(function(x){return rem.indexOf(x)<0});add.forEach(function(x){if(out.indexOf(x)<0) out.push(x)});return out}
@@ -2613,7 +2614,7 @@ if(window.__sa){
     function topUp(){try{var n=hn();while(n<4){n++;history.pushState({tk:"guard",n:n},"")}}catch(e){}}
     try{history.replaceState({tk:"root",n:0},"");history.pushState({tk:"guard",n:1},"")}catch(e){}
     /* Android drops history entries made without a tap, so extra guard entries are added on taps (never inside Back) */
-    document.addEventListener("pointerdown",topUp,true);
+    document.addEventListener("pointerup",topUp,true);document.addEventListener("click",topUp,true);
     window.addEventListener("popstate",function(){
       if(leaving) return;
       if(hn()===0){try{history.pushState({tk:"guard",n:1},"")}catch(e){}}
