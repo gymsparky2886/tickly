@@ -639,7 +639,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 22 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 23 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -1718,7 +1718,7 @@ function closeTopLayer(){
   if(lmenuOpen){lmenuOpen=false;renderSwitch();return true}
   if(lform){closeListForm();return true}
   if(!$("bkPanel").hidden){closeBackups();return true}
-  if(editing){$("editBtn").click();return true}
+  if(editing){var cb=calBack;$("editBtn").click();if(cb) reopenCal(cb);return true}
   if($("sFold").classList.contains("open")){$("tSearchBtn").click();return true}
   if($("qaFold").classList.contains("open")){$("qaToggle").click();return true}
   return false}
@@ -2113,7 +2113,7 @@ function copyEod(){
 
 
 /* ---------- Review: week score, coming up, past days in one folded row ---------- */
-var rvOpen=false,rvTab="week",wkPct=null,calM="",calSel="";
+var rvOpen=false,rvTab="week",wkPct=null,calM="",calSel="",calBack=null;
 var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function rvBarSync(t){
   t=t||today();
@@ -2220,8 +2220,10 @@ function selectDay(d){
   if(ym!==calM){calSel=d;slideTo(ym,ym>calM?1:-1);fillPanel(true);return}
   calSel=d;[].forEach.call($("calWrap").querySelectorAll(".cc"),function(b){b.classList.toggle("sel",b.dataset.d===d)});fillPanel(true);
 }
-function calEdit(id){closeSheet(true);if(!editing) $("editBtn").click();showTab("tasks");startChange(id)}
-function calAdd(d){closeSheet(true);if(!editing) $("editBtn").click();showTab("tasks");resetForm();$("fFreq").value="dates";pickedDates=[d];renderChips();showFields();$("taskForm").scrollIntoView({behavior:"smooth",block:"start"})}
+function calEdit(id){var d=calSel;closeSheet(true);if(!editing) $("editBtn").click();calBack=d;showTab("tasks");startChange(id)}
+function reopenCal(d){rvTab="cal";openSheet();calM=d.slice(0,7);calSel=d;paintSheet(true)}
+$("editBtn").addEventListener("click",function(){calBack=null},true);
+function calAdd(d){closeSheet(true);if(!editing) $("editBtn").click();calBack=d;showTab("tasks");resetForm();$("fFreq").value="dates";pickedDates=[d];renderChips();showFields();$("taskForm").scrollIntoView({behavior:"smooth",block:"start"})}
 function fillPanel(fade){
   var d=calSel,t=today(),h=state.history||{},sc=$("calList"),ft=$("calFt");if(!sc) return;
   sc.textContent="";ft.textContent="";
@@ -2589,7 +2591,7 @@ if(window.__sa){
     }).catch(function(){if(manual) $("updMsg").textContent="Couldn’t check. Are you online?"});
   }
   $("updCheck").addEventListener("click",function(){checkUpdate(true)});
-  $("updNow").addEventListener("click",function(){location.reload()});
+  $("updNow").addEventListener("click",function(){var b=$("updNow");b.disabled=true;fetch("index.html?apply="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok) throw 0;return r.text()}).then(function(){location.reload()}).catch(function(){b.disabled=false;$("updMsg").textContent="Couldn’t update. Are you online?"})});
   document.addEventListener("visibilitychange",function(){if(!document.hidden){checkUpdate(false);if(dirty&&navigator.onLine) flush()}});
   setTimeout(function(){checkUpdate(false)},2500);
 }

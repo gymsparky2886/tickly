@@ -1,14 +1,25 @@
 /* Tickly service worker: lets the app open offline.
-   Your own files: network first (so an updated index.html shows up), cache as the offline fallback.
+   The app page (index.html): opens from the saved copy, so a new version never swaps in by itself.
+   The app asks the server about updates (index.html?_=) and only saves the new page when you tap Update now (index.html?apply=).
+   Other files of yours: network first, cache as the offline fallback.
    Firebase library and fonts: cached after the first visit. */
-const V = "tickly-v22";
+const V = "tickly-v23";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./firebase-config.js"];
+
+const isPage = (u) => /\/(index\.html)?$/.test(u.pathname);
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(V)
-      .then((c) => Promise.all(CORE.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {}))))
-      .then(() => self.skipWaiting())
+    caches.open(V).then((c) => Promise.all(CORE.map(async (u) => {
+      try {
+        if (u === "./" || u === "./index.html") {
+          // keep the page you are already on; a new page only arrives through Update now
+          const old = await caches.match("./index.html", { ignoreSearch: true });
+          if (old) { await c.put("./index.html", old.clone()); await c.put("./", old.clone()); return; }
+        }
+        await c.add(new Request(u, { cache: "reload" }));
+      } catch (err) {}
+    }))).then(() => self.skipWaiting())
   );
 });
 
@@ -25,6 +36,23 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
+    if (isPage(url)) {
+      if (url.searchParams.has("_")) { e.respondWith(fetch(req)); return; }
+      if (url.searchParams.has("apply")) {
+        e.respondWith(fetch(req).then((res) => {
+          if (res && res.ok) { const a = res.clone(), b = res.clone(); caches.open(V).then((c) => { c.put("./index.html", a); c.put("./", b); }); }
+          return res;
+        }));
+        return;
+      }
+      e.respondWith(
+        caches.match("./index.html", { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => {
+          if (res && res.ok) { const copy = res.clone(); caches.open(V).then((c) => { c.put("./index.html", copy); }); }
+          return res;
+        }))
+      );
+      return;
+    }
     e.respondWith(
       fetch(req)
         .then((res) => {
