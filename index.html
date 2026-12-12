@@ -676,7 +676,7 @@ body.scrolled .top::after{opacity:1}
   <header class="top">
     <div class="ring" aria-hidden="true"><svg viewBox="0 0 96 96"><circle class="track" cx="48" cy="48" r="40" fill="none" stroke-width="9"/><circle id="bar" class="bar" cx="48" cy="48" r="40" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33"/></svg><div class="num"><b id="ringNum">0/0</b></div></div>
     <div class="date"><h1 id="dateLine">Today</h1><p id="subLine"></p></div>
-    <div class="tools"><button class="ib" id="tSearchBtn" type="button" data-tip="Search" aria-label="Search today’s tasks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="ib" id="qaToggle" type="button" data-tip="Add a task" aria-label="Add a task for today only" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="editBtn" type="button" data-tip="Edit list" aria-label="Edit list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19l-4 1z"/></svg></button><span class="tmenu"><button class="ib" id="untickBtn" type="button" data-tip="More" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><i class="udot" aria-hidden="true"></i></button><div class="lmenu" id="todayMenu" role="menu" hidden><div class="mh">Today</div><button type="button" role="menuitem" data-a="early"><span class="mt"><b>End day early</b><small>Unticked tasks count as skipped, not missed.</small></span></button><button type="button" role="menuitem" data-a="off"><span class="mt"><b id="offLbl">Take today off</b><small id="offSub">Hides this list’s tasks for today.</small></span></button><button type="button" role="menuitem" data-a="untick"><span class="mt"><b>Untick all</b><small>Clears today’s ticks in this list.</small></span></button><hr><div class="mh">App</div><button type="button" role="menuitem" data-a="settings"><span class="mt"><b>Settings</b><small>Appearance, backups and export.</small></span><span class="utag" id="utag" hidden>Update ready</span></button></div></span></div>
+    <div class="tools"><button class="ib" id="tSearchBtn" type="button" data-tip="Search" aria-label="Search today’s tasks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="ib" id="qaToggle" type="button" data-tip="Add a task" aria-label="Add a task for today only" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="editBtn" type="button" data-tip="Edit list" aria-label="Edit list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19l-4 1z"/></svg></button><span class="tmenu"><button class="ib" id="untickBtn" type="button" data-tip="More" aria-label="More" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><i class="udot" aria-hidden="true"></i></button><div class="lmenu" id="todayMenu" role="menu" hidden><div class="mh">Today</div><button type="button" role="menuitem" data-a="endday" hidden><span class="mt"><b>End day</b><small>Unticked tasks go to Missed. Then start the next day.</small></span></button><button type="button" role="menuitem" data-a="early"><span class="mt"><b>End day early</b><small>Unticked tasks count as skipped, not missed.</small></span></button><button type="button" role="menuitem" data-a="off"><span class="mt"><b id="offLbl">Take today off</b><small id="offSub">Hides this list’s tasks for today.</small></span></button><button type="button" role="menuitem" data-a="untick"><span class="mt"><b>Untick all</b><small>Clears today’s ticks in this list.</small></span></button><hr><div class="mh">App</div><button type="button" role="menuitem" data-a="settings"><span class="mt"><b>Settings</b><small>Appearance, backups and export.</small></span><span class="utag" id="utag" hidden>Update ready</span></button></div></span></div>
   </header>
   <div class="bar2"><div class="switch" id="switch"></div><div class="fseg" id="fseg" role="radiogroup" aria-label="View"><button type="button" role="radio" data-v="all" aria-checked="true">All</button><button type="button" role="radio" data-v="focus" aria-checked="false">Focus</button></div></div>
   <div class="rems" id="remBar" hidden></div>
@@ -692,6 +692,7 @@ body.scrolled .top::after{opacity:1}
     <div class="f"><label for="lName">List name</label><input class="in" id="lName" maxlength="40" autocomplete="off" placeholder="e.g. Personal"><div class="err" id="eL"></div></div>
     <div class="f"><div class="lab">Colour</div><div class="lcolors" id="lColors"></div></div>
     <div class="f"><div class="lab">Sections</div><div id="secRows"></div><button type="button" class="btn small" id="addSec" style="margin-top:8px">+ Add section</button><div class="hint">Drag a section by its handle to reorder. 1 to 6 sections. Like Start, During, End of shift for work, or Morning, Afternoon, Evening at home.</div><div class="err" id="eS"></div></div>
+    <div class="f"><div class="lab">New day begins</div><div class="seg" id="lDay"><label><input type="radio" name="ld" value="auto" checked><span>Automatic</span></label><label><input type="radio" name="ld" value="manual"><span>Manual</span></label></div><div class="hint" id="lDayHint">Automatic starts a new day at 12 AM. Manual keeps the day open until you tap End day. Switching back to Automatic closes an open day.</div></div>
     <div class="f"><div class="lab">Until done labels</div><div class="seg" id="lUntil"><label><input type="radio" name="lu" value="show" checked><span>Show</span></label><label><input type="radio" name="lu" value="hide"><span>Hide</span></label></div><div class="hint">The “Until done · day 3” tag on tasks in this list. Due dates and “Overdue” still show.</div></div>
 <div class="f"><div class="lab">Days off</div><div class="seg" id="lOffDays"></div><div class="hint">On these days the list rests: no tasks, nothing missed, streak kept.</div></div>
     <div class="f"><div class="lab">Extra days off</div><div class="row"><input class="in" type="date" id="lOffDate" style="flex:1;width:auto" aria-label="Extra day off"><button class="btn" type="button" id="lOffAdd">Add date</button></div><div class="chips" id="lOffChips"></div><div class="err" id="eOff"></div></div>
@@ -719,7 +720,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 31 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 32 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -896,6 +897,13 @@ var LCOLORS=["#E8AE3C","#6EA8E6","#A994E6","#6CC795","#F08A80","#4FB3B3"];
 var DEFAULT_LISTS=[{id:"work",name:"My list",color:"#E8AE3C",secs:[{id:"start",name:"Morning"},{id:"during",name:"Afternoon"},{id:"end",name:"Evening"}]}];
 var SECTIONS=[], curList="work";
 try{curList=localStorage.getItem("daily-checklist-curlist")||"work"}catch(e){}
+function normalize(o){var r=normalize0(o);var d=Array.isArray(o&&o.delLists)?o.delLists.filter(function(x){return typeof x==="string"}):[];r.delLists=d;
+  if(d.length){var gone=function(id){return d.indexOf(id||"work")>=0};
+    if(Array.isArray(r.lists)){var nl=r.lists.filter(function(l){return !gone(l.id)});if(nl.length) r.lists=nl}
+    r.tasks=r.tasks.filter(function(t){return !gone(t.list)});
+    if(Array.isArray(r.reminders)) r.reminders=r.reminders.filter(function(x){return !gone(x.list)});
+    if(r.hold) d.forEach(function(k){delete r.hold[k]})}
+  return r}
 function listsArr(){return Array.isArray(state.lists)&&state.lists.length?state.lists:DEFAULT_LISTS}
 function curL(){var ls=listsArr();for(var i=0;i<ls.length;i++){if(ls[i].id===curList) return ls[i]}return ls[0]}
 function applyList(){var L=curL();if(mode!=="loading"){curList=L.id;try{localStorage.setItem("daily-checklist-look",JSON.stringify({id:L.id,name:L.name,color:L.color}))}catch(e){}}var LC=L.color;if(mode==="loading"){try{var lk=JSON.parse(localStorage.getItem("daily-checklist-look")||"null");if(lk&&lk.id===curList) LC=lk.color}catch(e){}}SECTIONS=L.secs.map(function(s,i){return {id:s.id,name:s.name,c:SECC[i%SECC.length]}});
@@ -905,10 +913,10 @@ function secIdOf(x){for(var i=0;i<SECTIONS.length;i++){if(SECTIONS[i].id===x.sec
 function offOf(L){var o=(L&&L.off)||{};return {days:Array.isArray(o.days)?o.days:[],dates:Array.isArray(o.dates)?o.dates:[]}}
 function listById(id){var ls=listsArr();for(var i=0;i<ls.length;i++){if(ls[i].id===id) return ls[i]}return null}
 function offByRule(id,s){var L=listById(id);if(!L) return false;var o=offOf(L);return o.days.indexOf(parse(s).getDay())>=0||o.dates.indexOf(s)>=0}
-function dayOverride(id){var d=state.dayMode;return d&&d.date===today()&&d.map?(d.map[id]||null):null}
+function dayOverride(id){var d=DS(id).dayMode;return d&&d.date===today()&&d.map?(d.map[id]||null):null}
 function offToday(id){var ov=dayOverride(id);if(ov==="work") return false;if(ov==="off") return true;return offByRule(id,today())}
 function offOnDay(id,s,rec){if(rec&&Array.isArray(rec.off)&&rec.off.indexOf(id)>=0) return true;if(s===today()) return offToday(id);return offByRule(id,s)}
-function setDayMode(id,v){var t=today();if(!state.dayMode||state.dayMode.date!==t) state.dayMode={date:t,map:{}};if(v) state.dayMode.map[id]=v;else delete state.dayMode.map[id]}
+function setDayMode(id,v){var S=DS(id),t=dayOfList(id);if(!S.dayMode||S.dayMode.date!==t) S.dayMode={date:t,map:{}};if(v) S.dayMode.map[id]=v;else delete S.dayMode.map[id]}
 function mapSec(secId,toId){var L=listById(toId);if(!L||!L.secs.length) return secId;for(var i=0;i<L.secs.length;i++){if(L.secs[i].id===secId) return secId}return L.secs[0].id}
 function recL(r){r=r||{};var dueL=(r.due||[]).filter(function(x){return (x.l||"work")===curList}),hv={};dueL.forEach(function(x){hv[x.id]=1});(r.prog||[]).forEach(function(id){if(hv[id]) return;var tk=taskById(id);if(tk&&(tk.list||"work")===curList&&tk.rule&&tk.rule.type==="until") dueL.push({id:id,n:tk.name,s:tk.section,l:tk.list||"work",u:1})});return {due:dueL,done:r.done||[],late:r.late||[],prog:r.prog||[],skip:r.skip||[]}}
 var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -924,7 +932,14 @@ var $=function(id){return document.getElementById(id)};
 function pad(n){return (n<10?"0":"")+n}
 function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
 function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
-function today(){return ymd(new Date())}
+function realToday(){return ymd(new Date())}
+function today(){var h=(typeof state==="object"&&state&&state.hold)?state.hold[curList]:null;return h&&h.date?h.date:ymd(new Date())}
+function heldOf(id){return (typeof state==="object"&&state&&state.hold&&state.hold[id])||null}
+function DS(id){return heldOf(id||curList)||state}
+function dayOfList(id){var h=heldOf(id);return h&&h.date?h.date:realToday()}
+function eachDS(fn){fn(state);if(state.hold) Object.keys(state.hold).forEach(function(k){fn(state.hold[k])})}
+function ticksOf(id){var S=DS(id),d=dayOfList(id);return S.ticks&&S.ticks.date===d&&Array.isArray(S.ticks.ids)?S.ticks.ids:[]}
+function doOf(id){var S=DS(id),d=dayOfList(id);return S.doToday&&S.doToday.date===d&&Array.isArray(S.doToday.ids)?S.doToday.ids:[]}
 function dayNum(s){var p=s.split("-");return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5)}
 function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return ymd(d)}
 function short(s){var d=parse(s);return DAYS[d.getDay()]+" "+s}
@@ -995,11 +1010,18 @@ function alive(t){return nextDue(t,today())!==null||(state.started||[]).indexOf(
 
 /* ---------- storage ---------- */
 function clone(o){return JSON.parse(JSON.stringify(o))}
-function normalize(o){
+function normHold(m){var out={};if(!m||typeof m!=="object"||Array.isArray(m)) return out;
+  Object.keys(m).forEach(function(k){var h=m[k];if(!h||typeof h.date!=="string"||!h.date) return;var d=h.date;
+    function ds(f,key){return (f&&f.date===d&&Array.isArray(f[key]))?{date:d,ids:f[key].slice()}:{date:d,ids:[]}}
+    var sm={};if(h.stepTicks&&h.stepTicks.date===d&&h.stepTicks.map&&typeof h.stepTicks.map==="object") Object.keys(h.stepTicks.map).forEach(function(i){if(Array.isArray(h.stepTicks.map[i])) sm[i]=h.stepTicks.map[i].slice()});
+    var dm={};if(h.dayMode&&h.dayMode.date===d&&h.dayMode.map&&typeof h.dayMode.map==="object") Object.keys(h.dayMode.map).forEach(function(i){dm[i]=h.dayMode.map[i]});
+    out[k]={date:d,ended:!!h.ended,ticks:ds(h.ticks,"ids"),skipDay:ds(h.skipDay,"ids"),doToday:ds(h.doToday,"ids"),dayEnded:ds(h.dayEnded,"ids"),stepTicks:{date:d,map:sm},dayMode:{date:d,map:dm}}});
+  return out}
+function normalize0(o){
   o=o||{};
   var ticks=(o.ticks&&typeof o.ticks.date==="string"&&Array.isArray(o.ticks.ids))?o.ticks:{date:"",ids:[]};
   var started=Array.isArray(o.started)?o.started:(ticks.date===today()&&Array.isArray(ticks.started)?ticks.started:[]);
-  return {tasks:Array.isArray(o.tasks)?o.tasks:[],ticks:{date:ticks.date,ids:ticks.ids},started:started,reminders:Array.isArray(o.reminders)?o.reminders:null,history:(o.history&&typeof o.history==="object"&&!Array.isArray(o.history))?o.history:{},dismissed:Array.isArray(o.dismissed)?o.dismissed:[],remChecked:(o.remChecked&&typeof o.remChecked==="object"&&!Array.isArray(o.remChecked))?o.remChecked:{},remSnooze:(o.remSnooze&&typeof o.remSnooze==="object"&&!Array.isArray(o.remSnooze))?o.remSnooze:{},skipDay:(o.skipDay&&typeof o.skipDay.date==="string"&&Array.isArray(o.skipDay.ids))?o.skipDay:{date:"",ids:[]},theme:(o.theme==="light"||o.theme==="dark")?o.theme:"auto",catchUp1:!!o.catchUp1,dayEnded:(o.dayEnded&&typeof o.dayEnded.date==="string"&&Array.isArray(o.dayEnded.ids))?o.dayEnded:{date:"",ids:[]},doToday:(o.doToday&&typeof o.doToday.date==="string"&&Array.isArray(o.doToday.ids))?o.doToday:{date:"",ids:[]},stepTicks:(o.stepTicks&&typeof o.stepTicks.date==="string"&&o.stepTicks.map&&typeof o.stepTicks.map==="object")?o.stepTicks:{date:"",map:{}},dayMode:(o.dayMode&&typeof o.dayMode.date==="string"&&o.dayMode.map&&typeof o.dayMode.map==="object")?o.dayMode:{date:"",map:{}},lists:(Array.isArray(o.lists)&&o.lists.length)?o.lists:clone(DEFAULT_LISTS)};
+  return {tasks:Array.isArray(o.tasks)?o.tasks:[],ticks:{date:ticks.date,ids:ticks.ids},started:started,reminders:Array.isArray(o.reminders)?o.reminders:null,history:(o.history&&typeof o.history==="object"&&!Array.isArray(o.history))?o.history:{},dismissed:Array.isArray(o.dismissed)?o.dismissed:[],remChecked:(o.remChecked&&typeof o.remChecked==="object"&&!Array.isArray(o.remChecked))?o.remChecked:{},remSnooze:(o.remSnooze&&typeof o.remSnooze==="object"&&!Array.isArray(o.remSnooze))?o.remSnooze:{},skipDay:(o.skipDay&&typeof o.skipDay.date==="string"&&Array.isArray(o.skipDay.ids))?o.skipDay:{date:"",ids:[]},theme:(o.theme==="light"||o.theme==="dark")?o.theme:"auto",catchUp1:!!o.catchUp1,dayEnded:(o.dayEnded&&typeof o.dayEnded.date==="string"&&Array.isArray(o.dayEnded.ids))?o.dayEnded:{date:"",ids:[]},doToday:(o.doToday&&typeof o.doToday.date==="string"&&Array.isArray(o.doToday.ids))?o.doToday:{date:"",ids:[]},stepTicks:(o.stepTicks&&typeof o.stepTicks.date==="string"&&o.stepTicks.map&&typeof o.stepTicks.map==="object")?o.stepTicks:{date:"",map:{}},dayMode:(o.dayMode&&typeof o.dayMode.date==="string"&&o.dayMode.map&&typeof o.dayMode.map==="object")?o.dayMode:{date:"",map:{}},lists:(Array.isArray(o.lists)&&o.lists.length)?o.lists:clone(DEFAULT_LISTS),hold:normHold(o.hold)};
 }
 function loadLocal(){
   try{var raw=localStorage.getItem(LS_KEY);state=normalize(raw?JSON.parse(raw):null)}catch(e){state=normalize(null)}
@@ -1019,7 +1041,7 @@ function useLocal(reason){
 function writeLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
 
 var saveTimer=null, saving=Promise.resolve(), dirty=false, synced=false;
-function pruneQuick(){var cut=addDays(today(),-8);state.tasks=state.tasks.filter(function(t){return !(t.quick&&t.rule&&t.rule.type==="dates"&&Array.isArray(t.rule.dates)&&t.rule.dates.every(function(d){return d<cut}))&&!(t.rule&&t.rule.type==="until"&&t.doneOn&&t.doneOn<cut)})}
+function pruneQuick(){var m0=today();if(state.hold) Object.keys(state.hold).forEach(function(k){if(state.hold[k].date<m0) m0=state.hold[k].date});var cut=addDays(m0,-8);state.tasks=state.tasks.filter(function(t){return !(t.quick&&t.rule&&t.rule.type==="dates"&&Array.isArray(t.rule.dates)&&t.rule.dates.every(function(d){return d<cut}))&&!(t.rule&&t.rule.type==="until"&&t.doneOn&&t.doneOn<cut)})}
 var undoSnap=null, undoTimer=null, inUndoOp=false, undoing=false;
 function showUndo(msg,snap){undoSnap=snap;$("undoMsg").textContent=msg;$("undoBar").hidden=false;clearTimeout(undoTimer);undoTimer=setTimeout(hideUndo,6000)}
 function hideUndo(){undoSnap=null;clearTimeout(undoTimer);$("undoBar").hidden=true}
@@ -1048,18 +1070,8 @@ function byIdM(b,l,r){
     else if(!xl&&xr) pick=(!xb||!same3(xr,xb))?xr:null;
     if(pick) out.push(pick)});
   return out}
-function merge3(B,L,R){
-  var M=Object.assign({},R);
+function mergeDayParts(B,L,R,M){
   ["ticks","skipDay","dayEnded","doToday"].forEach(function(k){M[k]=dateSetM(B[k],L[k],R[k],"ids")});
-  M.started=setM(B.started,L.started,R.started);
-  M.dismissed=setM(B.dismissed,L.dismissed,R.dismissed);
-  M.tasks=byIdM(B.tasks,L.tasks,R.tasks);
-  M.lists=byIdM(B.lists,L.lists,R.lists);
-  M.reminders=(L.reminders===null&&R.reminders===null)?null:byIdM(B.reminders,L.reminders,R.reminders);
-  var hs={},hk={};Object.keys(L.history||{}).concat(Object.keys(R.history||{})).forEach(function(k){hk[k]=1});
-  Object.keys(hk).forEach(function(k){var l=(L.history||{})[k],bb=(B.history||{})[k],r=(R.history||{})[k];var v=same3(l,bb)?r:l;if(v!==undefined) hs[k]=v});M.history=hs;
-  ["remChecked","remSnooze"].forEach(function(k){var o={},key={};Object.keys(L[k]||{}).concat(Object.keys(R[k]||{})).forEach(function(x){key[x]=1});
-    Object.keys(key).forEach(function(x){var l=(L[k]||{})[x],bb=(B[k]||{})[x],r=(R[k]||{})[x];var v=same3(l,bb)?r:l;if(v!==undefined) o[x]=v});M[k]=o});
   var sl=L.stepTicks,sr=R.stepTicks,sb=B.stepTicks;
   if(sl&&sr&&sl.date===sr.date){var mp={},ks={};Object.keys(sl.map||{}).concat(Object.keys(sr.map||{})).forEach(function(i){ks[i]=1});
     Object.keys(ks).forEach(function(i){mp[i]=setM(sb&&sb.date===sl.date&&sb.map?sb.map[i]:[],(sl.map||{})[i],(sr.map||{})[i])});M.stepTicks={date:sl.date,map:mp}}
@@ -1068,6 +1080,30 @@ function merge3(B,L,R){
   if(dl&&dr&&dl.date===dr.date){var dm=Object.assign({},dr.map||{});Object.keys(dl.map||{}).forEach(function(i){if(!db0||db0.date!==dl.date||(db0.map||{})[i]!==dl.map[i]) dm[i]=dl.map[i]});
     if(db0&&db0.date===dl.date) Object.keys(db0.map||{}).forEach(function(i){if(!(i in (dl.map||{}))) delete dm[i]});M.dayMode={date:dl.date,map:dm}}
   else M.dayMode=(dl&&dr)?(dl.date>dr.date?dl:dr):(dl||dr);
+}
+function merge3(B,L,R){
+  var M=Object.assign({},R);
+  mergeDayParts(B,L,R,M);
+  M.started=setM(B.started,L.started,R.started);
+  M.dismissed=setM(B.dismissed,L.dismissed,R.dismissed);
+  M.tasks=byIdM(B.tasks,L.tasks,R.tasks);
+  M.lists=byIdM(B.lists,L.lists,R.lists);
+  M.reminders=(L.reminders===null&&R.reminders===null)?null:byIdM(B.reminders,L.reminders,R.reminders);
+  var dl=(L.delLists||[]).concat((R.delLists||[]).filter(function(x){return (L.delLists||[]).indexOf(x)<0}));M.delLists=dl;
+  if(dl.length){var gn=function(id){return dl.indexOf(id||"work")>=0};
+    if(Array.isArray(M.lists)){var kl=M.lists.filter(function(l){return !gn(l.id)});if(kl.length) M.lists=kl}
+    M.tasks=M.tasks.filter(function(t){return !gn(t.list)});
+    if(Array.isArray(M.reminders)) M.reminders=M.reminders.filter(function(x){return !gn(x.list)})}
+  var hs={},hk={};Object.keys(L.history||{}).concat(Object.keys(R.history||{})).forEach(function(k){hk[k]=1});
+  Object.keys(hk).forEach(function(k){var l=(L.history||{})[k],bb=(B.history||{})[k],r=(R.history||{})[k];var v=same3(l,bb)?r:l;if(v!==undefined) hs[k]=v});M.history=hs;
+  ["remChecked","remSnooze"].forEach(function(k){var o={},key={};Object.keys(L[k]||{}).concat(Object.keys(R[k]||{})).forEach(function(x){key[x]=1});
+    Object.keys(key).forEach(function(x){var l=(L[k]||{})[x],bb=(B[k]||{})[x],r=(R[k]||{})[x];var v=same3(l,bb)?r:l;if(v!==undefined) o[x]=v});M[k]=o});
+  var hk2={};Object.keys(L.hold||{}).concat(Object.keys(R.hold||{})).forEach(function(k){hk2[k]=1});M.hold={};
+  Object.keys(hk2).forEach(function(k){var l=(L.hold||{})[k],r=(R.hold||{})[k],b=(B.hold||{})[k],v=null;
+    if(l&&r){if(l.date!==r.date) v=l.date>r.date?l:r;else{v=Object.assign({},r);mergeDayParts(b&&b.date===l.date?b:{},l,r,v);v.date=l.date;v.ended=same3(l.ended,b&&b.ended)?r.ended:l.ended}}
+    else if(l) v=(!b||!same3(l,b))?l:null;
+    else v=(!b||!same3(r,b))?r:null;
+    if(v) M.hold[k]=v});
   ["theme","catchUp1"].forEach(function(k){M[k]=same3(L[k],B[k])?R[k]:L[k]});
   return M}
 function save(){
@@ -1159,9 +1195,9 @@ function start(){
 }
 
 /* ---------- ticks ---------- */
-function ticksToday(){var t=today();return state.ticks.date===t?state.ticks.ids:[]}
+function ticksToday(){var t=today(),S=DS();return S.ticks&&S.ticks.date===t?S.ticks.ids:[]}
 function startedToday(){return state.started||[]}
-function doTodayIds(){var d=state.doToday;return d&&d.date===today()&&Array.isArray(d.ids)?d.ids:[]}
+function doTodayIds(){var d=DS().doToday;return d&&d.date===today()&&Array.isArray(d.ids)?d.ids:[]}
 var fxId=null;
 var viewMode="all", focusExtra=0;
 var vibOn=true;try{vibOn=localStorage.getItem("tickly-vibrate")!=="0"}catch(e){}
@@ -1176,7 +1212,7 @@ function toggle(id,on){fxId=id;buzz();
   var i=ids.indexOf(id);
   if(on&&i<0) ids.push(id);
   if(!on&&i>=0) ids.splice(i,1);
-  state.ticks={date:t,ids:ids};
+  DS().ticks={date:t,ids:ids};
   var wasProg=startedToday().indexOf(id)>=0;
   if(on) state.started=startedToday().filter(function(s){return s!==id});
   var tkL=taskById(id);
@@ -1198,15 +1234,15 @@ function revertLate(tk){var t=today(),h=state.history||{},run=carryRun(tk.id);
   run.forEach(function(k){var r=h[k];if(r&&Array.isArray(r.late)) r.late=r.late.filter(function(z){return z!==tk.id})});
   var w=tk.wasProg,wasSk=!!(w&&w.date===t&&w.sk&&!w.v),back=!wasSk&&((w&&w.date===t&&!!w.v)||run.length>0);if(wasSk) run.forEach(function(k){var r=h[k];if(!r) return;r.skip=Array.isArray(r.skip)?r.skip:[];if(r.skip.indexOf(tk.id)<0) r.skip.push(tk.id)});delete tk.wasProg;delete tk.lateMarks;
   if(back) run.forEach(function(k){var r=h[k];if(r&&Array.isArray(r.skip)) r.skip=r.skip.filter(function(z){return z!==tk.id})});if(back&&startedToday().indexOf(tk.id)<0) state.started=startedToday().concat([tk.id])}
-function stepTicks(id){var tkU=taskById(id);if(tkU&&tkU.rule&&tkU.rule.type==="until") return Array.isArray(tkU.stepsDone)?tkU.stepsDone:[];var s=state.stepTicks;if(s&&s.date===today()&&s.map&&Array.isArray(s.map[id])) return s.map[id];if(tkU&&startedToday().indexOf(id)>=0&&Array.isArray(tkU.stepsDone)) return tkU.stepsDone;return []}
-function setStepTicks(id,arr){var tkU=taskById(id);if(tkU&&tkU.rule&&tkU.rule.type==="until"){tkU.stepsDone=arr;return}if(tkU) tkU.stepsDone=arr;var t=today();if(!state.stepTicks||state.stepTicks.date!==t) state.stepTicks={date:t,map:{}};state.stepTicks.map[id]=arr}
+function stepTicks(id){var tkU=taskById(id);if(tkU&&tkU.rule&&tkU.rule.type==="until") return Array.isArray(tkU.stepsDone)?tkU.stepsDone:[];var s=DS().stepTicks;if(s&&s.date===today()&&s.map&&Array.isArray(s.map[id])) return s.map[id];if(tkU&&startedToday().indexOf(id)>=0&&Array.isArray(tkU.stepsDone)) return tkU.stepsDone;return []}
+function setStepTicks(id,arr){var tkU=taskById(id);if(tkU&&tkU.rule&&tkU.rule.type==="until"){tkU.stepsDone=arr;return}if(tkU) tkU.stepsDone=arr;var t=today(),S=DS();if(!S.stepTicks||S.stepTicks.date!==t) S.stepTicks={date:t,map:{}};S.stepTicks.map[id]=arr}
 function toggleStep(x,k){fxId=x.id;buzz();x.touched=today();
   var arr=stepTicks(x.id).slice(), i=arr.indexOf(k);
   if(i<0) arr.push(k); else arr.splice(i,1);
   setStepTicks(x.id,arr);
   if(arr.length>=x.steps.length){toggle(x.id,true);return}
   var on=ticksToday().indexOf(x.id)>=0;
-  if(on){var ids=ticksToday().slice();ids.splice(ids.indexOf(x.id),1);state.ticks={date:today(),ids:ids}}
+  if(on){var ids=ticksToday().slice();ids.splice(ids.indexOf(x.id),1);DS().ticks={date:today(),ids:ids}}
   var st=startedToday();
   if(arr.length&&st.indexOf(x.id)<0){state.started=st.concat([x.id]);x.stepAuto=today()}
   if(!arr.length&&x.stepAuto===today()&&st.indexOf(x.id)>=0) state.started=st.filter(function(z){return z!==x.id});
@@ -1227,7 +1263,7 @@ function dueText(due,done,endD){
   var late=!done&&nowMin()>dm,by=nowMin()-dm;
   return {late:late,text:"Due "+due+(late?", late by "+fmtLate(by):"")};
 }
-function toggleStart(id){fxId=id;buzz();var tk0=taskById(id);if(tk0){tk0.touched=today();delete tk0.stepAuto;if(startedToday().indexOf(id)<0&&!(tk0.rule&&tk0.rule.type==="until")){var sm0=state.stepTicks;if(!(sm0&&sm0.date===today()&&sm0.map&&Array.isArray(sm0.map[id]))) tk0.stepsDone=[]}}
+function toggleStart(id){fxId=id;buzz();var tk0=taskById(id);if(tk0){tk0.touched=today();delete tk0.stepAuto;if(startedToday().indexOf(id)<0&&!(tk0.rule&&tk0.rule.type==="until")){var sm0=DS().stepTicks;if(!(sm0&&sm0.date===today()&&sm0.map&&Array.isArray(sm0.map[id]))) tk0.stepsDone=[]}}
   var t=today(), st=startedToday().slice(), i=st.indexOf(id);
   if(i<0) st.push(id); else st.splice(i,1);
   state.started=st;var runS=carryRun(id);runS.forEach(function(k){var r=state.history[k];if(!r) return;r.skip=Array.isArray(r.skip)?r.skip:[];var p=r.skip.indexOf(id);if(i>=0&&p<0&&ticksToday().indexOf(id)<0) r.skip.push(id);if(i<0&&p>=0) r.skip.splice(p,1)});
@@ -1256,17 +1292,52 @@ function addNotes(parent,id,text){
   requestAnimationFrame(function(){if(expanded[id]||n.scrollHeight>n.clientHeight+1) b.hidden=false});
 }
 
+/* ---------- manual days (per list) ---------- */
+function listOfTask(id){var t=taskById(id);return t?(t.list||"work"):null}
+function captureHold(L,D,ended){
+  var g=state,h={date:D,ended:!!ended};if(!state.hold||typeof state.hold!=="object") state.hold={};
+  function ofL(ids){return (ids||[]).filter(function(i){return listOfTask(i)===L})}
+  h.ticks={date:D,ids:(g.ticks&&g.ticks.date===D)?ofL(g.ticks.ids):[]};
+  h.skipDay={date:D,ids:(g.skipDay&&g.skipDay.date===D)?ofL(g.skipDay.ids):[]};
+  h.doToday={date:D,ids:(g.doToday&&g.doToday.date===D)?ofL(g.doToday.ids):[]};
+  var sm={};if(g.stepTicks&&g.stepTicks.date===D&&g.stepTicks.map) Object.keys(g.stepTicks.map).forEach(function(i){if(listOfTask(i)===L&&Array.isArray(g.stepTicks.map[i])) sm[i]=g.stepTicks.map[i].slice()});
+  h.stepTicks={date:D,map:sm};
+  h.dayEnded={date:D,ids:(g.dayEnded&&g.dayEnded.date===D&&Array.isArray(g.dayEnded.ids)&&g.dayEnded.ids.indexOf(L)>=0)?[L]:[]};
+  var dm={};if(g.dayMode&&g.dayMode.date===D&&g.dayMode.map&&g.dayMode.map[L]) dm[L]=g.dayMode.map[L];
+  h.dayMode={date:D,map:dm};
+  state.hold[L]=h}
+function rollHold(){
+  if(mode==="loading"||(mode==="account"&&!synced)) return false;
+  var rt=realToday(),ch=false;
+  if(!state.hold||typeof state.hold!=="object"||Array.isArray(state.hold)){state.hold={};ch=true}
+  var D="";[state.ticks,state.skipDay,state.doToday,state.stepTicks].forEach(function(f){if(f&&f.date&&f.date<rt&&f.date>D) D=f.date});
+  var ls=listsArr();
+  ls.forEach(function(L){var has=!!state.hold[L.id];
+    if(L.manual){if(!has&&D&&D>=(L.manualSince||"")){captureHold(L.id,D,false);ch=true}}
+    else if(has){delete state.hold[L.id];ch=true}});
+  Object.keys(state.hold).forEach(function(k){if(!ls.some(function(L){return L.id===k})){delete state.hold[k];ch=true}});
+  return ch}
+function endManualDay(){
+  var snap=clone(state);
+  if(!heldOf(curList)) captureHold(curList,today(),false);
+  state.hold[curList].ended=true;save();render();showUndo("Day ended.",snap)}
+function startNextDay(){
+  var h=heldOf(curList);if(!h||realToday()<=h.date) return;
+  var snap=clone(state);delete state.hold[curList];var LL=curL();if(LL) LL.manualSince=realToday();save();render();showUndo("Started the next day.",snap)}
+
 /* ---------- render: today ---------- */
 function render(){
   if(dragging){needRender=true;return}
-  var t=today(), d=new Date();
-  $("dateLine").textContent=d.toLocaleDateString(undefined,{weekday:"short"})+" "+t;
+  if(rollHold()) save();
+  var t=today(), d=new Date(), heldNow=heldOf(curList);
+  $("dateLine").textContent=parse(t).toLocaleDateString(undefined,{weekday:"short"})+" "+t;
   applyList();renderSwitch();applyTheme(mode==="loading"?cachedTheme():state.theme);
   renderRems();
-  var allDue=state.tasks.filter(function(x){var base=isDue(x,t)||startedToday().indexOf(x.id)>=0||ticksToday().indexOf(x.id)>=0||doTodayIds().indexOf(x.id)>=0;if(!base) return false;if(offToday(x.list||"work")) return (!!x.quick&&singleDay(x,t))||doTodayIds().indexOf(x.id)>=0||ticksToday().indexOf(x.id)>=0;return true});
+  var allDue=state.tasks.filter(function(x){var xl=x.list||"work";if(heldNow){if(xl!==curList) return false}else if(heldOf(xl)) return false;var base=isDue(x,t)||startedToday().indexOf(x.id)>=0||ticksToday().indexOf(x.id)>=0||doTodayIds().indexOf(x.id)>=0;if(!base) return false;if(offToday(x.list||"work")) return (!!x.quick&&singleDay(x,t))||doTodayIds().indexOf(x.id)>=0||ticksToday().indexOf(x.id)>=0;return true});
   var allTicked=ticksToday().filter(function(id){return allDue.some(function(x){return x.id===id})});
   var allStarted=startedToday().filter(function(id){return allTicked.indexOf(id)<0&&allDue.some(function(x){return x.id===id})});
-  recordDay(t,allDue,allTicked,allStarted,listsArr().filter(function(L){return offToday(L.id)}).map(function(L){return L.id}));
+  var ownL=listsArr().filter(function(L){return heldNow?L.id===curList:!heldOf(L.id)}).map(function(L){return L.id});
+  recordDay(t,allDue,allTicked,allStarted,ownL.filter(function(id){return offToday(id)}),ownL);
   var due=allDue.filter(inList);
   var ticked=allTicked.filter(function(id){return due.some(function(x){return x.id===id})});
   var startedIds=allStarted.filter(function(id){return due.some(function(x){return x.id===id})});
@@ -1282,6 +1353,7 @@ function render(){
   else if(offToday(curList)) $("subLine").textContent="Day off."+(done?" "+done+" done.":"");
   else if(!state.tasks.some(inList)) $("subLine").textContent="Nothing in "+curL().name+" yet.";
   else if(!total) $("subLine").textContent="Nothing due today.";
+  else if(heldNow&&heldNow.ended) $("subLine").textContent="Day ended.";
   else if(dayEndedToday(curList)||(skc&&done===total)) $("subLine").textContent="Day ended early."+(skc?" "+skc+" skipped.":"")+" Today is in Past days.";
   else if(done===total) $("subLine").textContent="All done for today.";
   else{$("subLine").textContent=inprog?inprog+" in progress":"";$("subLine").className=inprog?"prog":""}
@@ -1298,8 +1370,14 @@ function render(){
     tv.appendChild(e);
   } else {
     if(total&&done===total&&!offToday(curList)&&!dayEndedToday(curList)){var a=document.createElement("div");a.className="alldone";a.textContent="Every task for today is ticked.";tv.appendChild(a)}
+    var mEnded=!!(heldNow&&heldNow.ended);
+    if(heldNow&&!mEnded&&heldNow.date<realToday()){var dn1=document.createElement("div");dn1.className="worknote";var ds1=document.createElement("span");ds1.textContent="Day open since "+short(heldNow.date)+".";dn1.appendChild(ds1);dn1.appendChild(mkBtn("End day",false,function(){endManualDay()}));tv.appendChild(dn1)}
     renderMissed(tv,t);
-    var endHide=dayEndedToday(curList)&&!endShow;
+    var endHide=(dayEndedToday(curList)&&!endShow)||mEnded;
+    if(mEnded){var mc=document.createElement("section");mc.className="offcard";var mh=document.createElement("h3");mh.textContent="Day ended";mc.appendChild(mh);
+      var mp=document.createElement("p");mp.textContent=short(heldNow.date)+", "+done+" of "+total+" done."+(realToday()>heldNow.date?"":" The next day can start after 12 AM.");mc.appendChild(mp);
+      if(realToday()>heldNow.date){var mb=mkBtn("Start next day",false,function(){startNextDay()});mb.classList.add("primary");mb.classList.remove("small");mc.appendChild(mb)}
+      tv.appendChild(mc)}
     if(dayEndedToday(curList)){var ec=document.createElement("section");ec.className="offcard";var eh=document.createElement("h3");eh.textContent="Day ended early";ec.appendChild(eh);
       var ep=document.createElement("p");var parts=[done+" done"];if(skc) parts.push(skc+" skipped");if(inprog) parts.push(inprog+" in progress");ep.textContent=parts.join(" · ")+". Everything else comes back tomorrow.";ec.appendChild(ep);
       var eb2=mkBtn("Resume my day",false,function(){var sk=curSkipIds();withUndo("Resumed your day.",function(){setSkip(skipIds().filter(function(id){return sk.indexOf(id)<0}));setDayEnded(curList,false);save();render()})});eb2.classList.add("primary");eb2.classList.remove("small");ec.appendChild(eb2);
@@ -1406,7 +1484,7 @@ function canon(o){
   if(o&&typeof o==="object") return "{"+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+":"+canon(o[k])}).join(",")+"}";
   return JSON.stringify(o===undefined?null:o);
 }
-function recordDay(t,due,ticked,prog,off){
+function recordDay(t,due,ticked,prog,off,own){
   if(mode==="loading"||(mode==="account"&&!synced)) return;
   if(!state.history||typeof state.history!=="object") state.history={};
   var h=state.history, old=h[t];
@@ -1416,6 +1494,10 @@ function recordDay(t,due,ticked,prog,off){
   if(off&&off.length) rec.off=off.slice().sort();
   var sk2=skipIds().filter(function(id){return ticked.indexOf(id)<0});if(sk2.length) rec.skip=sk2.slice().sort();
   if(old&&Array.isArray(old.late)&&old.late.length) rec.late=old.late;
+  if(own&&old){var ko={};var kd=(old.due||[]).filter(function(e){if(own.indexOf(e.l||"work")<0){ko[e.id]=1;return true}return false});
+    var inK=function(id){return ko[id]};rec.due=kd.concat(rec.due);rec.done=(old.done||[]).filter(inK).concat(rec.done);rec.prog=(old.prog||[]).filter(inK).concat(rec.prog);
+    var allSk=(old.skip||[]).filter(inK).concat(rec.skip||[]);if(allSk.length) rec.skip=allSk.sort();else delete rec.skip;
+    var allOff=(old.off||[]).filter(function(i){return own.indexOf(i)<0}).concat(rec.off||[]);if(allOff.length) rec.off=allOff.sort();else delete rec.off}
   if(old&&canon(old)===canon(rec)){if(cuChanged) save();return}
   h[t]=rec;
   var cut=addDays(t,-90);Object.keys(h).forEach(function(k){if(k<cut) delete h[k]});var hks=Object.keys(h).sort();while(hks.length>14&&JSON.stringify(h).length>550000){delete h[hks.shift()]}
@@ -1760,7 +1842,7 @@ function renderEdit(){
         pad.appendChild(acts);
         var xm=document.createElement("div");xm.className="xfold xmore"+(mOpen?" open":"");var xmi=document.createElement("div");xmi.className="xin";var menu=document.createElement("div");menu.className="xmenu";menu.setAttribute("role","menu");
         var mkI=function(label,fn,cls){var b=document.createElement("button");b.type="button";b.className="xmi"+(cls?" "+cls:"");b.textContent=label;b.setAttribute("role","menuitem");b.addEventListener("click",fn);return b};
-        if(!dueNow||doOn){menu.appendChild(mkI(doOn?"Undo do today":"Do today",function(){var ids=doTodayIds().slice(),k=ids.indexOf(x.id);if(k<0) ids.push(x.id);else ids.splice(k,1);state.doToday={date:today(),ids:ids};save();render()}))}
+        if(!dueNow||doOn){menu.appendChild(mkI(doOn?"Undo do today":"Do today",function(){var ids=doTodayIds().slice(),k=ids.indexOf(x.id);if(k<0) ids.push(x.id);else ids.splice(k,1);DS().doToday={date:today(),ids:ids};save();render()}))}
         if(listsArr().length>1){
           menu.appendChild(mkI("Move to another list",function(){moveOpen=moveOpen===x.id&&moveMode==="move"?null:x.id;moveMode="move";renderEdit()}));
           menu.appendChild(mkI("Copy to another list",function(){moveOpen=moveOpen===x.id&&moveMode==="copy"?null:x.id;moveMode="copy";renderEdit()}));
@@ -1803,9 +1885,9 @@ function renderBulk(wrap,shown){
       withUndo("Moved "+label+" to "+(secOf(v)||{}).name+".",function(){sel().forEach(function(t){t.section=v});selIds=[];save();render()})});
     if(listsArr().length>1) bulkPick(bar,"Move to list",listsArr().filter(function(L){return L.id!==curList}).map(function(L){return [L.id,L.name]}),function(v){
       withUndo("Moved "+label+" to "+listById(v).name+".",function(){sel().forEach(function(t){t.section=mapSec(t.section,v);t.list=v});selIds=[];save();render()})});
-    if(!bulkRmAsk){var rb=mkBtn("Remove",false,function(){askConfirm("Delete "+label+"?","They’re deleted for good. Your automatic backups still have them.","Delete",function(){var ids=selIds.slice();state.tasks=state.tasks.filter(function(t){return ids.indexOf(t.id)<0});state.ticks.ids=state.ticks.ids.filter(function(i){return ids.indexOf(i)<0});state.started=startedToday().filter(function(i){return ids.indexOf(i)<0});selIds=[];bulkRmAsk=false;save();render()})});rb.classList.add("danger");bar.appendChild(rb)}
+    if(!bulkRmAsk){var rb=mkBtn("Remove",false,function(){askConfirm("Delete "+label+"?","They’re deleted for good. Your automatic backups still have them.","Delete",function(){var ids=selIds.slice();state.tasks=state.tasks.filter(function(t){return ids.indexOf(t.id)<0});eachDS(function(S){if(S.ticks&&S.ticks.ids) S.ticks.ids=S.ticks.ids.filter(function(i){return ids.indexOf(i)<0})});state.started=startedToday().filter(function(i){return ids.indexOf(i)<0});selIds=[];bulkRmAsk=false;save();render()})});rb.classList.add("danger");bar.appendChild(rb)}
     else{var cf=document.createElement("span");cf.className="confirm";cf.textContent="Remove "+label+"?";
-      var y=mkBtn("Yes, remove",false,function(){withUndo("Removed "+label+".",function(){var ids=selIds.slice();state.tasks=state.tasks.filter(function(t){return ids.indexOf(t.id)<0});state.ticks.ids=state.ticks.ids.filter(function(i){return ids.indexOf(i)<0});state.started=startedToday().filter(function(i){return ids.indexOf(i)<0});selIds=[];bulkRmAsk=false;save();render()})});y.classList.add("danger");
+      var y=mkBtn("Yes, remove",false,function(){withUndo("Removed "+label+".",function(){var ids=selIds.slice();state.tasks=state.tasks.filter(function(t){return ids.indexOf(t.id)<0});eachDS(function(S){if(S.ticks&&S.ticks.ids) S.ticks.ids=S.ticks.ids.filter(function(i){return ids.indexOf(i)<0})});state.started=startedToday().filter(function(i){return ids.indexOf(i)<0});selIds=[];bulkRmAsk=false;save();render()})});y.classList.add("danger");
       cf.appendChild(y);cf.appendChild(mkBtn("No",false,function(){bulkRmAsk=false;renderEdit()}));bar.appendChild(cf)}
   }
   wrap.appendChild(bar);
@@ -1936,7 +2018,7 @@ function move(id,dir,items){
 }
 function remove(id){
   state.tasks=state.tasks.filter(function(x){return x.id!==id});
-  state.ticks.ids=state.ticks.ids.filter(function(x){return x!==id});
+  eachDS(function(S){if(S.ticks&&S.ticks.ids) S.ticks.ids=S.ticks.ids.filter(function(x){return x!==id})});
   state.started=startedToday().filter(function(x){return x!==id});
   confirmId=null;
   if(editId===id){formOpen=false;formDirty=false;resetForm()}
@@ -2556,13 +2638,13 @@ function closeUntick(){$("untickConfirm").hidden=true;$("untickBtn").hidden=edit
 $("untickNo").addEventListener("click",function(){closeUntick();$("untickBtn").focus()});
 $("untickYes").addEventListener("click",function(){
   var keepIds=ticksToday().filter(function(id){var tk=state.tasks.find(function(x){return x.id===id});return tk&&!inList(tk)});
-  var un=ticksToday().length-keepIds.length;withUndo("Unticked "+un+(un===1?" task.":" tasks."),function(){state.tasks.forEach(function(x){if(inList(x)&&x.rule&&x.rule.type==="until"&&x.doneOn===today()) delete x.doneOn});ticksToday().forEach(function(id){if(keepIds.indexOf(id)<0){var tkS=taskById(id);if(tkS){if(Array.isArray(tkS.steps)&&tkS.steps.length) setStepTicks(id,[]);revertLate(tkS)}}});state.ticks={date:today(),ids:keepIds};closeUntick();save();render()});
+  var un=ticksToday().length-keepIds.length;withUndo("Unticked "+un+(un===1?" task.":" tasks."),function(){state.tasks.forEach(function(x){if(inList(x)&&x.rule&&x.rule.type==="until"&&x.doneOn===today()) delete x.doneOn});ticksToday().forEach(function(id){if(keepIds.indexOf(id)<0){var tkS=taskById(id);if(tkS){if(Array.isArray(tkS.steps)&&tkS.steps.length) setStepTicks(id,[]);revertLate(tkS)}}});DS().ticks={date:today(),ids:keepIds};closeUntick();save();render()});
 });
 
 /* midnight reset: re-render when the local date changes */
-var lastDay=today();
-setInterval(function(){var t=today();if(t!==lastDay){lastDay=t;if(!editId){$("fOnce").min=t}render()}},20000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden){var t=today();if(t!==lastDay){lastDay=t;render()}}});
+var lastDay=realToday();
+setInterval(function(){var t=realToday();if(t!==lastDay){lastDay=t;if(!editId){$("fOnce").min=today()}render()}},20000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){var t=realToday();if(t!==lastDay){lastDay=t;render()}}});
 function remInfo(id){
   var r0=(state.reminders||[]).find(function(x){return x.id===id});
   if(r0&&r0.kind==="at"){var am=parseHM(r0.at),nm=nowMin();return {text:"At "+r0.at,late:am!==null&&nm-am>=30}}
@@ -2602,9 +2684,10 @@ function renderSwitch(){
   var t=today();
   listsArr().forEach(function(x){var it=document.createElement("button");it.type="button";it.setAttribute("role","menuitem");it.setAttribute("aria-current",String(x.id===curList));it.style.setProperty("--lc",x.color);
     var d2=document.createElement("span");d2.className="dot";it.appendChild(d2);var n2=document.createElement("span");n2.textContent=x.name;it.appendChild(n2);var oo=offOf(x);if(oo.days.length){var oh=document.createElement("small");oh.className="offhint";oh.textContent="Off: "+DAY_ORDER.filter(function(d){return oo.days.indexOf(d)>=0}).map(function(d){return DAYS[d]}).join(", ");it.appendChild(oh)}
-    var dueX=state.tasks.filter(function(y){return (y.list||"work")===x.id&&(isDue(y,t)||startedToday().indexOf(y.id)>=0||ticksToday().indexOf(y.id)>=0||doTodayIds().indexOf(y.id)>=0)});
-    var dn=dueX.filter(function(y){return ticksToday().indexOf(y.id)>=0}).length;
-    var em=document.createElement("em");em.textContent=offToday(x.id)?"Day off":dn+"/"+dueX.length+" today";it.appendChild(em);
+    var xt=dayOfList(x.id),xtk=ticksOf(x.id),xdo=doOf(x.id);
+    var dueX=state.tasks.filter(function(y){return (y.list||"work")===x.id&&(isDue(y,xt)||startedToday().indexOf(y.id)>=0||xtk.indexOf(y.id)>=0||xdo.indexOf(y.id)>=0)});
+    var dn=dueX.filter(function(y){return xtk.indexOf(y.id)>=0}).length;
+    var em=document.createElement("em");em.textContent=(dayOverride(x.id)==="work"?false:dayOverride(x.id)==="off"?true:offByRule(x.id,xt))?"Day off":dn+"/"+dueX.length+(heldOf(x.id)?" open day":" today");it.appendChild(em);
     it.addEventListener("click",function(e){e.stopPropagation();lmenuOpen=false;closeListForm();closeBackups();if(editing) $("editBtn").click();setCurList(x.id)});m.appendChild(it)});
   m.appendChild(document.createElement("hr"));
   var acts=[["+ New list","new"],["List settings for "+L.name,"edit"]];
@@ -2665,10 +2748,10 @@ function renderOffUI(){
 }
 $("lOffAdd").addEventListener("click",function(){$("eOff").textContent="";var v=$("lOffDate").value;if(!v){$("eOff").textContent="Pick a date first.";return}if(v<today()){$("eOff").textContent="That date is in the past. Pick today or later.";return}if(ldraft.off.dates.indexOf(v)<0) ldraft.off.dates.push(v);$("lOffDate").value="";renderOffUI()});
 function renderLDel(){var w=$("lDelWrap");w.textContent="";if(lform!=="edit"||listsArr().length<2) return;
-  if(!lDelAsk){var b=mkBtn("Delete this list",false,function(){var nT=state.tasks.filter(inList).length;askConfirm("Delete "+curL().name+"?","The list and its "+nT+(nT===1?" task":" tasks")+" are deleted for good. Your automatic backups still have them.","Delete list",function(){var id=curList;state.tasks=state.tasks.filter(function(t){return (t.list||"work")!==id});state.reminders=(state.reminders||[]).filter(function(r){return (r.list||"work")!==id});state.lists=listsArr().filter(function(l){return l.id!==id});closeListForm();save();setCurList(state.lists[0].id)})});b.classList.add("danger");b.classList.remove("small");w.appendChild(b);return}
+  if(!lDelAsk){var b=mkBtn("Delete this list",false,function(){var nT=state.tasks.filter(inList).length;askConfirm("Delete "+curL().name+"?","The list and its "+nT+(nT===1?" task":" tasks")+" are deleted for good. Your automatic backups still have them.","Delete list",function(){var id=curList;state.tasks=state.tasks.filter(function(t){return (t.list||"work")!==id});state.reminders=(state.reminders||[]).filter(function(r){return (r.list||"work")!==id});state.lists=listsArr().filter(function(l){return l.id!==id});state.delLists=(state.delLists||[]).filter(function(x){return x!==id}).concat([id]);closeListForm();save();setCurList(state.lists[0].id)})});b.classList.add("danger");b.classList.remove("small");w.appendChild(b);return}
   var n=state.tasks.filter(inList).length,cf=document.createElement("span");cf.className="confirm";cf.style.flexWrap="wrap";cf.textContent="Delete "+curL().name+" and its "+n+(n===1?" task":" tasks")+"?";
   var y=mkBtn("Yes, delete",false,function(){var delName=curL().name;withUndo("Deleted list "+delName+".",function(){var id=curList;state.tasks=state.tasks.filter(function(t){return (t.list||"work")!==id});state.reminders=(state.reminders||[]).filter(function(r){return (r.list||"work")!==id});
-    state.lists=listsArr().filter(function(l){return l.id!==id});closeListForm();save();setCurList(state.lists[0].id)})});y.classList.add("danger");
+    state.lists=listsArr().filter(function(l){return l.id!==id});state.delLists=(state.delLists||[]).filter(function(x){return x!==id}).concat([id]);closeListForm();save();setCurList(state.lists[0].id)})});y.classList.add("danger");
   cf.appendChild(y);cf.appendChild(mkBtn("No",false,function(){lDelAsk=false;renderLDel()}));w.appendChild(cf)}
 function openListForm(kind){
   if(!$("bkPanel").hidden) closeBackups();
@@ -2678,9 +2761,9 @@ function openListForm(kind){
     ldraft={secs:[{id:"x1",name:"Morning"},{id:"x2",name:"Afternoon"},{id:"x3",name:"Evening"}].map(function(s,i){return {id:"x"+Date.now().toString(36)+i,name:s.name}}),moves:{},removing:null}}
   else{$("lfTitle").textContent="List settings: "+L.name;$("lSave").textContent="Save changes";$("lName").value=L.name;buildLColors(L.color);
     ldraft={secs:L.secs.map(function(s){return {id:s.id,name:s.name}}),moves:{},removing:null}}
-  var LO=offOf(kind==="new"?null:L);ldraft.off={days:LO.days.slice(),dates:LO.dates.filter(function(d){return d>=today()})};var lu=(kind!=="new"&&L.hideUntil)?"hide":"show";document.querySelector('input[name="lu"][value="'+lu+'"]').checked=true;$("eOff").textContent="";
+  var LO=offOf(kind==="new"?null:L);ldraft.off={days:LO.days.slice(),dates:LO.dates.filter(function(d){return d>=today()})};var lu=(kind!=="new"&&L.hideUntil)?"hide":"show";document.querySelector('input[name="lu"][value="'+lu+'"]').checked=true;document.querySelector('input[name="ld"][value="'+((kind!=="new"&&L.manual)?"manual":"auto")+'"]').checked=true;$("eOff").textContent="";
   $("listForm").hidden=false;$("todayView").hidden=true;$("qaWrap").hidden=true;setTools(true);
-  renderSecRows();renderOffUI();renderLDel();$("lName").focus();
+  renderSecRows();renderOffUI();renderLDel();if(kind==="new") $("lName").focus();
 }
 function openBackups(){
   if(editing) $("editBtn").click();
@@ -2700,11 +2783,11 @@ $("listForm").addEventListener("submit",function(e){e.preventDefault();
   if(others.some(function(l){return l.name.toLowerCase()===n.toLowerCase()})){$("eL").textContent="You already have a list with that name.";return}
   var c=(document.querySelector('input[name="lc"]:checked')||{}).value||LCOLORS[0];
   if(ldraft.off.days.length>=7){$("eOff").textContent="Leave at least one workday.";return}
-  var off={days:ldraft.off.days.slice().sort(),dates:ldraft.off.dates.filter(function(d){return d>=today()}).sort()};var hu=((document.querySelector('input[name="lu"]:checked')||{}).value==="hide");
+  var off={days:ldraft.off.days.slice().sort(),dates:ldraft.off.dates.filter(function(d){return d>=today()}).sort()};var hu=((document.querySelector('input[name="lu"]:checked')||{}).value==="hide"),mn=((document.querySelector('input[name="ld"]:checked')||{}).value==="manual");
   var secs=ldraft.secs.map(function(s,i){return {id:s.id,name:s.name.trim()||"Section "+(i+1)}});
   if(!Array.isArray(state.lists)||!state.lists.length) state.lists=clone(DEFAULT_LISTS);
-  if(lform==="new"){var id="l"+Date.now().toString(36);state.lists.push({id:id,name:n,color:c,secs:secs,off:off,hideUntil:hu});closeListForm();save();setCurList(id)}
-  else{var L=state.lists.find(function(l){return l.id===curList});L.name=n;L.color=c;L.secs=secs;L.off=off;L.hideUntil=hu;
+  if(lform==="new"){var id="l"+Date.now().toString(36);state.lists.push({id:id,name:n,color:c,secs:secs,off:off,hideUntil:hu,manual:mn,manualSince:mn?realToday():undefined});closeListForm();save();setCurList(id)}
+  else{var L=state.lists.find(function(l){return l.id===curList});L.name=n;L.color=c;L.secs=secs;L.off=off;L.hideUntil=hu;if(mn){if(!L.manual) L.manualSince=realToday();L.manual=true}else{delete L.manual;delete L.manualSince}
     var mv=ldraft.moves;state.tasks.forEach(function(t){if(inList(t)){var sid=secIdOf(t);if(mv[sid]) t.section=mv[sid]}});
     closeListForm();save();resetForm();render()}
 });
@@ -2718,10 +2801,10 @@ function closeTSearch(){$("sFold").classList.remove("open");$("tSearch").value="
 $("tSearchBtn").addEventListener("click",function(ev){ev.stopPropagation();if(!$("sFold").classList.contains("open")){$("sFold").classList.add("open");this.setAttribute("aria-expanded","true");setTimeout(function(){$("tSearch").focus()},60)}else closeTSearch()});
 $("qaToggle").addEventListener("click",function(ev){ev.stopPropagation();var f=$("qaFold"),o=!f.classList.contains("open");f.classList.toggle("open",o);this.setAttribute("aria-expanded",String(o));if(o) setTimeout(function(){$("qaInput").focus()},60)});
 $("tSearch").addEventListener("keydown",function(e){if(e.key==="Escape"){closeTSearch();$("tSearchBtn").focus()}});
-function dayEndedToday(id){var d=state.dayEnded;return !!(d&&d.date===today()&&Array.isArray(d.ids)&&d.ids.indexOf(id)>=0)}
-function setDayEnded(id,on){var t=today();if(!state.dayEnded||state.dayEnded.date!==t) state.dayEnded={date:t,ids:[]};var a=state.dayEnded.ids,i=a.indexOf(id);if(on&&i<0) a.push(id);if(!on&&i>=0) a.splice(i,1)}
-function skipIds(){var s=state.skipDay;return s&&s.date===today()&&Array.isArray(s.ids)?s.ids:[]}
-function setSkip(ids){state.skipDay={date:today(),ids:ids}}
+function dayEndedToday(id){var d=DS(id).dayEnded;return !!(d&&d.date===today()&&Array.isArray(d.ids)&&d.ids.indexOf(id)>=0)}
+function setDayEnded(id,on){var S=DS(id),t=dayOfList(id);if(!S.dayEnded||S.dayEnded.date!==t) S.dayEnded={date:t,ids:[]};var a=S.dayEnded.ids,i=a.indexOf(id);if(on&&i<0) a.push(id);if(!on&&i>=0) a.splice(i,1)}
+function skipIds(){var s=DS().skipDay;return s&&s.date===today()&&Array.isArray(s.ids)?s.ids:[]}
+function setSkip(ids){DS().skipDay={date:today(),ids:ids}}
 function taskById(id){for(var i=0;i<state.tasks.length;i++){if(state.tasks[i].id===id) return state.tasks[i]}return null}
 function dueTodayAll(){var t=today();return state.tasks.filter(function(x){var base=isDue(x,t)||startedToday().indexOf(x.id)>=0||ticksToday().indexOf(x.id)>=0||doTodayIds().indexOf(x.id)>=0;if(!base) return false;if(offToday(x.list||"work")) return (!!x.quick&&singleDay(x,t))||doTodayIds().indexOf(x.id)>=0||ticksToday().indexOf(x.id)>=0;return true})}
 function curOpenIds(){var tk=ticksToday(),st=startedToday(),sk=skipIds();return dueTodayAll().filter(function(x){return inList(x)&&tk.indexOf(x.id)<0&&st.indexOf(x.id)<0&&sk.indexOf(x.id)<0&&!(x.rule&&x.rule.type==="until")}).map(function(x){return x.id})}
@@ -2732,6 +2815,10 @@ function syncTodayMenu(){var off=offToday(curList),ov=dayOverride(curList);
   var eb=document.querySelector('#todayMenu [data-a="early"]'),sk=dayEndedToday(curList)?1:0;
   eb.querySelector("b").textContent=sk?"Resume my day":"End day early";
   eb.querySelector("small").textContent=sk?"Brings skipped tasks back as unticked.":"Unticked tasks count as skipped, not missed.";
+  var ed=document.querySelector('#todayMenu [data-a="endday"]'),hh=heldOf(curList),man=!!curL().manual;
+  ed.hidden=!man;if(man){var ended=!!(hh&&hh.ended),can=!ended||realToday()>hh.date;ed.querySelector("b").textContent=ended?"Start next day":"End day";
+    ed.querySelector("small").textContent=ended?(can?"Opens a fresh day for this list.":"Available after 12 AM."):"Unticked tasks go to Missed. Then start the next day.";ed.disabled=!can;
+    eb.hidden=ended}else eb.hidden=false;
   document.querySelector('#todayMenu [data-a="untick"]').disabled=!ticksToday().some(function(id){var x=taskById(id);return x&&inList(x)});
 }
 function closeTodayMenu(){ttClear();$("todayMenu").hidden=true;$("untickBtn").setAttribute("aria-expanded","false")}
@@ -2743,6 +2830,7 @@ function todayAsk(q,yes,fn){fn();return;var a=$("todayAsk");a.textContent="";a.h
   if(yes!=="OK") a.appendChild(mkBtn("No",false,function(){closeAsk();$("untickBtn").focus()}));y.focus()}
 [].forEach.call(document.querySelectorAll("#todayMenu [data-a]"),function(b){b.addEventListener("click",function(ev){ev.stopPropagation();if(ttMenu(b,ev)) return;closeTodayMenu();var a=b.dataset.a;
   if(a==="settings"){openBackups();return}
+  if(a==="endday"){var hx=heldOf(curList);if(hx&&hx.ended) startNextDay();else endManualDay();return}
   if(a==="untick"){$("untickYes").click();return}
   if(a==="off"){var off=offToday(curList),ov=dayOverride(curList);
     if(off) (function(f){f()})(function(){withUndo(ov==="off"?"Back to a workday.":"Working on your day off.",function(){setDayMode(curList,ov==="off"?null:"work");save();render()})});
