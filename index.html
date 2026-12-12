@@ -639,7 +639,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 24 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 25 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -2593,7 +2593,14 @@ if(window.__sa){
     }).catch(function(){if(manual) $("updMsg").textContent="Couldn’t check. Are you online?"});
   }
   $("updCheck").addEventListener("click",function(){checkUpdate(true)});
-  $("updNow").addEventListener("click",function(){var b=$("updNow");b.disabled=true;fetch("index.html?apply="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok) throw 0;return r.text()}).then(function(){location.reload()}).catch(function(){b.disabled=false;$("updMsg").textContent="Couldn’t update. Are you online?"})});
+  $("updNow").addEventListener("click",function(){var b=$("updNow");b.disabled=true;$("updMsg").textContent="Updating…";
+    var fail=function(e){b.disabled=false;$("updMsg").textContent=e===1?"The new version is not ready yet. Try again in a minute.":"Couldn’t update. Are you online?"};
+    var tm=setTimeout(function(){if(b.disabled) fail(0)},15000);
+    fetch("index.html?apply="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok) throw 0;return r.text()}).then(function(t){
+      var m=/class="appver">Version (\d+)/.exec(t),v=m?+m[1]:0;if(v<=curVer) throw 1;
+      if(!window.caches) return;
+      return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return /^tickly-/.test(k)}).map(function(k){return caches.open(k).then(function(c){var h={headers:{"Content-Type":"text/html; charset=utf-8"}};return Promise.all([c.put("./index.html",new Response(t,h)),c.put("./",new Response(t,h))])})}))})
+    }).then(function(){clearTimeout(tm);location.reload()}).catch(function(e){clearTimeout(tm);fail(e)})});
   document.addEventListener("visibilitychange",function(){if(!document.hidden){checkUpdate(false);if(dirty&&navigator.onLine) flush()}});
   setTimeout(function(){checkUpdate(false)},2500);
 }
