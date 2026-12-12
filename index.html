@@ -720,7 +720,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 32 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 33 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -2909,14 +2909,28 @@ if(window.__sa){
   window.addEventListener("online",onl);window.addEventListener("offline",onl);onl();
   var curVer=parseInt((($("updCheck").parentNode.textContent||"").match(/Version (\d+)/)||[])[1],10)||0,updLast=0;
   $("updCheck").hidden=false;
-  function checkUpdate(manual){
-    var now=Date.now();if(!manual&&now-updLast<1800000) return;updLast=now;
+  var updBusy=false,updTag=null,updFull=0;
+  function fullCheck(manual,done){
     if(manual) $("updMsg").textContent="Checking…";
-    fetch("index.html?_="+now,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
-      var m=/class="appver">Version (\d+)/.exec(t),v=m?+m[1]:0;
+    fetch("index.html?_="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok) throw 0;return r.text()}).then(function(t){
+      var m=/class="appver">Version (\d+)/.exec(t),v=m?+m[1]:0;updFull=Date.now();
       if(v>curVer){setUpd(true);if(manual) $("updMsg").textContent="A new version is ready. Tap Update now at the top of Settings."}
-      else if(manual) $("updMsg").textContent="You’re on the latest version."
-    }).catch(function(){if(manual) $("updMsg").textContent="Couldn’t check. Are you online?"});
+      else if(manual) $("updMsg").textContent="You’re on the latest version.";
+      if(done) done(true)
+    }).catch(function(){if(manual) $("updMsg").textContent="Couldn’t check. Are you online?";if(done) done(false)});
+  }
+  function checkUpdate(manual){fullCheck(!!manual)}
+  function pollUpdate(force){
+    if(document.hidden||!navigator.onLine||updBusy) return;
+    if($("untickBtn").classList.contains("upd")) return;
+    updBusy=true;
+    fetch("index.html?_="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
+      if(!r.ok) throw 0;
+      var tag=r.headers.get("etag")||r.headers.get("last-modified")||"",now=Date.now();
+      if(!force&&tag&&tag===updTag) throw 2;
+      if(!force&&!tag&&now-updFull<300000) throw 2;
+      return new Promise(function(res){fullCheck(false,function(ok){if(ok) updTag=tag;res()})})
+    }).catch(function(){}).then(function(){updBusy=false});
   }
   $("updCheck").addEventListener("click",function(){checkUpdate(true)});
   $("updNow").addEventListener("click",function(){var b=$("updNow");b.disabled=true;$("updMsg").textContent="Updating…";
@@ -2927,8 +2941,10 @@ if(window.__sa){
       if(!window.caches) return;
       return caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return /^tickly-/.test(k)}).map(function(k){return caches.open(k).then(function(c){var h={headers:{"Content-Type":"text/html; charset=utf-8"}};return Promise.all([c.put("./index.html",new Response(t,h)),c.put("./",new Response(t,h))])})}))})
     }).then(function(){clearTimeout(tm);location.reload()}).catch(function(e){clearTimeout(tm);fail(e)})});
-  document.addEventListener("visibilitychange",function(){if(!document.hidden){checkUpdate(false);if(dirty&&navigator.onLine) flush()}});
-  setTimeout(function(){checkUpdate(false)},2500);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){pollUpdate(false);if(dirty&&navigator.onLine) flush()}});
+  window.addEventListener("online",function(){pollUpdate(false)});
+  setTimeout(function(){pollUpdate(true)},2500);
+  setInterval(function(){pollUpdate(false)},15000);
 }
 
 if(window.__sa){
