@@ -639,7 +639,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 23 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 24 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -2124,10 +2124,12 @@ function rvBarSync(t){
   if(hide&&rvOpen){closeSheet(true);return}
   if(rvOpen) paintSheet(false);
 }
-function openSheet(){
+function openSheet(instant){
   if(rvOpen) return;closeLayers("r");
   rvOpen=true;var t=today();calM=t.slice(0,7);calSel=t;
-  var ov=$("rvOv");ov.hidden=false;paintSheet(true);void ov.offsetWidth;ov.classList.add("on");$("rvOpen").setAttribute("aria-expanded","true");
+  var ov=$("rvOv");ov.hidden=false;paintSheet(true);void ov.offsetWidth;
+  if(instant){var sh=$("rvSheet");ov.style.transition="none";sh.style.transition="none";ov.classList.add("on");void ov.offsetWidth;ov.style.transition="";sh.style.transition=""}else ov.classList.add("on");
+  $("rvOpen").setAttribute("aria-expanded","true");
 }
 function closeSheet(now){
   if(!rvOpen) return;rvOpen=false;var ov=$("rvOv");ov.classList.remove("on");$("rvOpen").setAttribute("aria-expanded","false");
@@ -2221,7 +2223,7 @@ function selectDay(d){
   calSel=d;[].forEach.call($("calWrap").querySelectorAll(".cc"),function(b){b.classList.toggle("sel",b.dataset.d===d)});fillPanel(true);
 }
 function calEdit(id){var d=calSel;closeSheet(true);if(!editing) $("editBtn").click();calBack=d;showTab("tasks");startChange(id)}
-function reopenCal(d){rvTab="cal";openSheet();calM=d.slice(0,7);calSel=d;paintSheet(true)}
+function reopenCal(d){rvTab="cal";openSheet(true);calM=d.slice(0,7);calSel=d;paintSheet(true)}
 $("editBtn").addEventListener("click",function(){calBack=null},true);
 function calAdd(d){closeSheet(true);if(!editing) $("editBtn").click();calBack=d;showTab("tasks");resetForm();$("fFreq").value="dates";pickedDates=[d];renderChips();showFields();$("taskForm").scrollIntoView({behavior:"smooth",block:"start"})}
 function fillPanel(fade){
