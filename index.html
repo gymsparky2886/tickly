@@ -482,6 +482,7 @@ body.scrolled .top::after{opacity:1}
 .ib[aria-expanded="true"]{color:var(--accent)}
 .ib svg{width:20px;height:20px;display:block}
 .tools button[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
+.tools .lmenu button[hidden]{display:none!important}
 .ib[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);font-size:12px;font-weight:500;line-height:1;white-space:nowrap;padding:6px 8px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .12s;z-index:30}
 .tools .tmenu .ib[data-tip]::after{left:auto;right:0;transform:none}
 .ib[data-tip]:focus-visible::after{opacity:1}
@@ -501,7 +502,7 @@ body.scrolled .top::after{opacity:1}
 .toolbar{margin:0}
 .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s cubic-bezier(.2,.7,.2,1)}
 .fold.open{grid-template-rows:1fr}
-.foldin{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s linear .22s}
+.foldin{overflow:hidden;min-height:0;padding:6px;margin:-6px;visibility:hidden;transition:visibility 0s linear .22s}
 .fold.open>.foldin{visibility:visible;transition-delay:0s}
 .qa{display:flex;gap:8px;padding:6px 0 10px;margin:0}
 #qaWrap{margin:0}
@@ -720,7 +721,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 33 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 34 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden><span id="undoMsg"></span><button class="btn small" type="button" id="undoBtn">Undo</button></div>
@@ -2404,24 +2405,45 @@ function setTools(h){["tSearchBtn","qaToggle","editBtn","untickBtn"].forEach(fun
 
 
 /* ---------- copy for EOD ---------- */
+function secBlocks(items,secs,lastLabel){
+  var out=[],groups=(secs&&secs.length?secs:[{id:"",name:""}]).map(function(c){return {id:c.id,name:c.name||"Section",it:[]}});
+  items.forEach(function(x){var g=null;groups.forEach(function(q){if(q.id===x.sec) g=q});if(!g) g=groups[0];g.it.push(x)});
+  var order=[["done","Done"],["prog","In progress"],["late","Late"],["skip","Skipped"],["open",lastLabel]];
+  groups.forEach(function(g){
+    if(!g.it.length) return;
+    out.push(g.name);
+    order.forEach(function(p){
+      var a=g.it.filter(function(x){return x.st===p[0]});if(!a.length) return;
+      out.push(p[1]+" ("+a.length+")");
+      a.forEach(function(x){
+        var sub=x.steps||[],dn=sub.filter(function(q){return q.d===true}).length,cnt=(sub.length&&sub[0].d!==null&&sub[0].d!==undefined)?" ("+dn+" of "+sub.length+" steps)":"";
+        out.push("- "+x.n+cnt);
+        sub.forEach(function(q){out.push("  - "+q.t+(q.d===true?" (done)":q.d===false?" (not done)":""))})})});
+    out.push("")});
+  return out;
+}
 function eodText(){
   var t=today(),tk=ticksToday(),sk=skipIds(),st=startedToday(),L=[];
   var due=state.tasks.filter(function(x){return inList(x)&&(isDue(x,t)||st.indexOf(x.id)>=0||tk.indexOf(x.id)>=0)});
-  var done=due.filter(function(x){return tk.indexOf(x.id)>=0}),skipped=due.filter(function(x){return tk.indexOf(x.id)<0&&sk.indexOf(x.id)>=0}),
-      late=due.filter(function(x){return tk.indexOf(x.id)<0&&sk.indexOf(x.id)<0&&x.due&&nowMin()>(dueMin(x.due)||99999)}),
-      prog=due.filter(function(x){return tk.indexOf(x.id)<0&&sk.indexOf(x.id)<0&&st.indexOf(x.id)>=0&&late.indexOf(x)<0});
-  var open=due.filter(function(x){return tk.indexOf(x.id)<0&&sk.indexOf(x.id)<0&&late.indexOf(x)<0&&prog.indexOf(x)<0});
-  function blk(h,a){if(a.length){L.push(h+" ("+a.length+")");a.forEach(function(x){L.push("- "+x.name)});L.push("")}}
+  var items=due.map(function(x){
+    var isDone=tk.indexOf(x.id)>=0,isSk=!isDone&&sk.indexOf(x.id)>=0,isLate=!isDone&&!isSk&&x.due&&nowMin()>(dueMin(x.due)||99999),
+        isProg=!isDone&&!isSk&&!isLate&&st.indexOf(x.id)>=0;
+    var stt=isDone?"done":isSk?"skip":isLate?"late":isProg?"prog":"open",steps=null;
+    if(!isDone&&Array.isArray(x.steps)&&x.steps.length){var sd=stepTicks(x.id);steps=x.steps.map(function(q,k){return {t:String(q).replace(/^\s*[-•*–]\s*/,""),d:sd.indexOf(k)>=0}})}
+    return {n:x.name,sec:x.section,st:stt,steps:steps}});
   L.push(curL().name+", "+t);L.push("");
-  blk("Done",done);blk("In progress",prog);blk("Late",late);blk("Skipped",skipped);blk("Not done",open);
+  secBlocks(items,curL().secs,"Not done").forEach(function(l){L.push(l)});
   return L.join("\n").replace(/\n+$/,"");
 }
 function pastText(d){
-  var r=recL((state.history||{})[d]),L=[],g={done:[],prog:[],late:[],skip:[],miss:[]};
-  r.due.forEach(function(x){var k=r.done.indexOf(x.id)>=0?"done":r.skip.indexOf(x.id)>=0?"skip":r.late.indexOf(x.id)>=0?"late":r.prog.indexOf(x.id)>=0?"prog":"miss";g[k].push(x.n)});
-  function blk(h,a){if(a.length){L.push(h+" ("+a.length+")");a.forEach(function(n){L.push("- "+n)});L.push("")}}
+  var r=recL((state.history||{})[d]),L=[];
+  var items=r.due.map(function(x){
+    var k=r.done.indexOf(x.id)>=0?"done":r.skip.indexOf(x.id)>=0?"skip":r.late.indexOf(x.id)>=0?"late":r.prog.indexOf(x.id)>=0?"prog":"open",steps=null;
+    var tk=(k==="skip"||k==="open")?taskById(x.id):null;
+    if(tk&&Array.isArray(tk.steps)&&tk.steps.length) steps=tk.steps.map(function(q){return {t:String(q).replace(/^\s*[-•*–]\s*/,""),d:null}});
+    return {n:x.n,sec:x.s,st:k,steps:steps}});
   L.push(curL().name+", "+d);L.push("");
-  blk("Done",g.done);blk("In progress",g.prog);blk("Late",g.late);blk("Skipped",g.skip);blk("Missed",g.miss);
+  secBlocks(items,curL().secs,"Missed").forEach(function(l){L.push(l)});
   return L.join("\n").replace(/\n+$/,"");
 }
 function copyDay(d,btn){
