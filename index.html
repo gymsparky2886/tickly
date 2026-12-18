@@ -16,8 +16,8 @@
 <style>
 :root{
   --bg:#EDF0F3; --surface:#FFFFFF; --ink:#18222D; --muted:#5B6878; --line:#D5DBE2;
-  --accent:#C98A12; --accent-ink:#FFFFFF; --ring-track:#DDE2E8;
-  --start:#C98A12; --during:#2F6FB3; --end:#6A4FB0; --danger:#B3261E; --ok:#2E7D4F;
+  --accent:#946000; --accent-ink:#FFFFFF; --ring-track:#DDE2E8;
+  --start:#C98A12; --during:#2F6FB3; --end:#6A4FB0; --danger:#B3261E; --ok:#27704A;
   --field:#F6F8FA;
   color-scheme:light;
   box-sizing:border-box;
@@ -540,7 +540,7 @@ body.scrolled .top::after{opacity:1}
 .sec h2{margin:18px 0 0;font-size:13px;font-weight:600;color:var(--muted);padding-bottom:6px}
 .list{background:transparent;border:0;border-radius:0;overflow:visible}
 .rw{position:relative;overflow:hidden;border-top:1px solid var(--line)}
-.item{background:var(--bg);padding:14px 0;min-height:56px;border-top:0!important;touch-action:pan-y;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.item{background:var(--bg);padding:14px 0;min-height:58px;border-top:0!important;touch-action:pan-y;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
 .item input{transition:background-color .15s,border-color .15s}
 .item input:checked{background:var(--accent);border-color:var(--accent)}
 .item input:checked::after{border-color:var(--accent-ink)}
@@ -672,6 +672,17 @@ body.scrolled .top::after{opacity:1}
 .empty{margin-top:4px}
 #editView{padding-bottom:8px}
 .wrap{transition:max-width .22s cubic-bezier(.2,.7,.2,1)}
+.steps{gap:2px}
+.step{min-height:38px;padding:0}
+.step::after{inset:-1px 0}
+.more::after{inset:-9px -3px}
+.swbtn{position:relative}
+.swbtn::after{content:;position:absolute;inset:-2px 0}
+#rvTabs button{min-height:40px}
+.calhd{height:40px}.calhd button{height:40px}
+.cc.o{opacity:.55}
+.calnote{margin-top:6px}
+.erow .handle,.srow .handle{width:40px;height:40px;margin:0 -5px 0 -13px}
 </style>
 <script>try{var _v=localStorage.getItem("daily-checklist-theme");if(_v==="light"||_v==="dark")document.documentElement.setAttribute("data-theme",_v);var _c=localStorage.getItem("daily-checklist-curlist")||"work",_l=JSON.parse(localStorage.getItem("daily-checklist-look")||"null");if(_l&&_l.id===_c&&_l.color&&_l.color!=="#E8AE3C")document.documentElement.style.setProperty("--accent",_l.color)}catch(e){}</script>
 <style>
@@ -728,7 +739,7 @@ body.scrolled .top::after{opacity:1}
 <div id="vibWrap" hidden><h4 class="sethd">Feel</h4>
 <div class="vibrow"><span>Vibrate when I tick a task</span><button type="button" class="vsw" id="vibSw" role="switch" aria-checked="true" aria-label="Vibrate when I tick a task"><i></i></button></div></div>
 <h4 class="sethd">Backups and export</h4>
-      <p class="hint" style="margin:-8px 0 12px">Covers all your lists. A copy of every list, task and reminder is saved after every change (last 20) and at the start of each day (last 7 days). Restore one if anything is ever lost. Ticks and history stay as they are.</p>
+      <p class="hint" style="margin:0 0 12px">Covers all your lists. A copy of every list, task and reminder is saved after every change (last 20) and at the start of each day (last 7 days). Restore one if anything is ever lost. Ticks and history stay as they are.</p>
       <div id="bkList"></div>
       <button class="btn" type="button" id="bkShow">Show backups</button>
       <div class="row" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
@@ -741,7 +752,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 37 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 38 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="endSheet" role="dialog" aria-modal="true" aria-labelledby="esT" aria-describedby="esP" hidden><div class="cfmbox"><h3 id="esT">End your day?</h3><p id="esP"></p><div class="esbtns"><button class="btn primary" type="button" id="esMiss">Count as missed</button><button class="btn" type="button" id="esSkip">Count as skipped</button></div><div class="escx"><button class="btn" type="button" id="esNo">Cancel</button></div></div></div>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
@@ -1261,6 +1272,7 @@ function revertLate(tk){var t=today(),h=state.history||{},run=carryRun(tk.id);
   if(back) run.forEach(function(k){var r=h[k];if(r&&Array.isArray(r.skip)) r.skip=r.skip.filter(function(z){return z!==tk.id})});if(back&&startedToday().indexOf(tk.id)<0) state.started=startedToday().concat([tk.id])}
 function stepTicks(id){var tkU=taskById(id);if(tkU&&tkU.rule&&tkU.rule.type==="until") return Array.isArray(tkU.stepsDone)?tkU.stepsDone:[];var s=DS().stepTicks;if(s&&s.date===today()&&s.map&&Array.isArray(s.map[id])) return s.map[id];if(tkU&&startedToday().indexOf(id)>=0&&Array.isArray(tkU.stepsDone)) return tkU.stepsDone;return []}
 function setStepTicks(id,arr){var tkU=taskById(id);if(tkU&&tkU.rule&&tkU.rule.type==="until"){tkU.stepsDone=arr;return}if(tkU) tkU.stepsDone=arr;var t=today(),S=DS();if(!S.stepTicks||S.stepTicks.date!==t) S.stepTicks={date:t,map:{}};S.stepTicks.map[id]=arr}
+var stepWin={};
 function toggleStep(x,k){fxId=x.id;buzz();x.touched=today();
   var arr=stepTicks(x.id).slice(), i=arr.indexOf(k);
   if(i<0) arr.push(k); else arr.splice(i,1);
@@ -1351,7 +1363,7 @@ function ownAct(Lid){var best="";
   [state.ticks,state.skipDay,state.doToday].forEach(function(f){if(f&&f.date&&f.date>best&&Array.isArray(f.ids)&&f.ids.some(function(i){return listOfTask(i)===Lid})) best=f.date});
   var sf=state.stepTicks;if(sf&&sf.date&&sf.date>best&&sf.map&&Object.keys(sf.map).some(function(i){return listOfTask(i)===Lid&&Array.isArray(sf.map[i])&&sf.map[i].length})) best=sf.date;
   return best}
-function manualOpenIds(){var tk=ticksToday(),sk=skipIds();return dueTodayAll().filter(function(x){return inList(x)&&tk.indexOf(x.id)<0&&sk.indexOf(x.id)<0}).map(function(x){return x.id})}
+function manualOpenIds(){var tk=ticksToday(),sk=skipIds(),st=startedToday();return dueTodayAll().filter(function(x){return inList(x)&&tk.indexOf(x.id)<0&&sk.indexOf(x.id)<0&&st.indexOf(x.id)<0}).map(function(x){return x.id})}
 function doEndDay(fate){
   var h=heldOf(curList);if(!h||h.ended) return;
   var snap=clone(state),ids=manualOpenIds();
@@ -1504,7 +1516,7 @@ function render(){
           var sd=on?x.steps.map(function(_,k){return k}):stepTicks(x.id);
           var pr=document.createElement("span");pr.className="sprog";pr.textContent=sd.length+" of "+x.steps.length+" steps";sp.appendChild(pr);
           var ul=document.createElement("ul");ul.className="steps";
-          var stOpen=!!stepsOpen[x.id],unt=x.steps.map(function(_,k){return k}).filter(function(k){return sd.indexOf(k)<0}),showIdx=(x.steps.length<=3||stOpen)?null:(unt.length?unt.slice(0,3):[0,1,2]);x.steps.forEach(function(stx,k){if(showIdx&&showIdx.indexOf(k)<0) return;var li=document.createElement("li");var sb2=document.createElement("button");sb2.type="button";sb2.className="step";
+          var stOpen=!!stepsOpen[x.id],unt=x.steps.map(function(_,k){return k}).filter(function(k){return sd.indexOf(k)<0}),w0=stepWin[x.id],showIdx;if(x.steps.length<=3||stOpen) showIdx=null;else{if(!w0||w0.n!==x.steps.length||w0.d!==today()) w0=stepWin[x.id]={n:x.steps.length,d:today(),i:(unt.length?unt.slice(0,3):[0,1,2])};showIdx=w0.i}x.steps.forEach(function(stx,k){if(showIdx&&showIdx.indexOf(k)<0) return;var li=document.createElement("li");var sb2=document.createElement("button");sb2.type="button";sb2.className="step";
             sb2.setAttribute("aria-pressed",String(sd.indexOf(k)>=0));sb2.innerHTML="<i></i>";var sl=document.createElement("span");sl.textContent=stx.replace(/^\s*[-*•–]\s+/,"");sb2.appendChild(sl);
             sb2.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();toggleStep(x,k)});li.appendChild(sb2);ul.appendChild(li)});
           sp.appendChild(ul);if(x.steps.length>3){var smb=document.createElement("button");smb.type="button";smb.className="more";smb.textContent=stOpen?"Less":"Show all "+x.steps.length+" steps";smb.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();stepsOpen[x.id]=!stepsOpen[x.id];render()});sp.appendChild(smb)}
