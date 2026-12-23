@@ -683,6 +683,13 @@ body.scrolled .top::after{opacity:1}
 .cc.o{opacity:.55}
 .calnote{margin-top:6px}
 .erow .handle,.srow .handle{width:40px;height:40px;margin:0 -5px 0 -13px}
+.pill{min-width:84px;justify-content:center}
+.item.done .t,.item.skipped .t{margin-right:96px}
+.cc .cn{opacity:1}
+.cc.o{opacity:.7}
+.cc .cs{color:var(--ink);opacity:.7}
+.lmenu .mt small{color:var(--ink);opacity:.72}
+.lmenu button:disabled .mt small{opacity:.6}
 </style>
 <script>try{var _v=localStorage.getItem("daily-checklist-theme");if(_v==="light"||_v==="dark")document.documentElement.setAttribute("data-theme",_v);var _c=localStorage.getItem("daily-checklist-curlist")||"work",_l=JSON.parse(localStorage.getItem("daily-checklist-look")||"null");if(_l&&_l.id===_c&&_l.color&&_l.color!=="#E8AE3C")document.documentElement.style.setProperty("--accent",_l.color)}catch(e){}</script>
 <style>
@@ -752,7 +759,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 38 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 39 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="endSheet" role="dialog" aria-modal="true" aria-labelledby="esT" aria-describedby="esP" hidden><div class="cfmbox"><h3 id="esT">End your day?</h3><p id="esP"></p><div class="esbtns"><button class="btn primary" type="button" id="esMiss">Count as missed</button><button class="btn" type="button" id="esSkip">Count as skipped</button></div><div class="escx"><button class="btn" type="button" id="esNo">Cancel</button></div></div></div>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
@@ -1527,7 +1534,7 @@ function render(){
         lab.appendChild(cb);lab.appendChild(sp);
         if(!on&&!skd){
           var sb=document.createElement("button");sb.type="button";sb.className="pill"+(started?" on":"");
-          sb.textContent=started?"In progress":"Start";
+          sb.textContent=started?"Started":"Start";
           sb.setAttribute("aria-pressed",started?"true":"false");
           sb.title=started?"Tap to mark as not started":"Mark as started";
           sb.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();toggleStart(x.id)});
