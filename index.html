@@ -724,6 +724,11 @@ body.scrolled .top::after{opacity:1}
 .seccolors input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .seccolors label.used span{opacity:.28;cursor:not-allowed}
 .seccolors label.used{pointer-events:none}
+
+/* v41: sections stacked in one column, like the team board */
+.wrap,body.editing .wrap{max-width:700px!important}
+#todayView{grid-template-columns:minmax(0,1fr)!important}
+#todayView .sec h2[role=button]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -783,7 +788,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 40 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 41 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="endSheet" role="dialog" aria-modal="true" aria-labelledby="esT" aria-describedby="esP" hidden><div class="cfmbox"><h3 id="esT">End your day?</h3><p id="esP"></p><div class="esbtns"><button class="btn primary" type="button" id="esMiss">Count as missed</button><button class="btn" type="button" id="esSkip">Count as skipped</button></div><div class="escx"><button class="btn" type="button" id="esNo">Cancel</button></div></div></div>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
@@ -1451,6 +1456,8 @@ function startDay(){
   save();render();showUndo("Day started.",snap)}
 
 
+var foldKey="tickly-fold",foldMem={day:"",map:{}};try{foldMem=JSON.parse(localStorage.getItem(foldKey))||foldMem}catch(e){}
+function foldSave(){try{localStorage.setItem(foldKey,JSON.stringify(foldMem))}catch(e){}}
 /* ---------- render: today ---------- */
 var shown="";
 function stable(v){return JSON.stringify(v,function(k,x){if(!x||typeof x!=="object"||Array.isArray(x)) return x;var o={};Object.keys(x).sort().forEach(function(n){o[n]=x[n]});return o})}
@@ -1594,6 +1601,19 @@ function renderNow(){
         rw.appendChild(lab);list.appendChild(rw);var grp=function(y){return (ticked.indexOf(y.id)>=0?"d":skipIds().indexOf(y.id)>=0?"s":"o")+(y.pin?"p":"")};rw.dataset.g=grp(x);if(!on&&!skd){var peers=items.filter(function(y){return grp(y)===grp(x)});if(peers.length>1){var dh=makeHandle(x,peers,rw,list,"#todayView");dh.addEventListener("touchstart",function(e){e.stopPropagation()},{passive:true});lab.insertBefore(dh,lab.firstChild)}}if(!lab.querySelector(".handle")){var gap=document.createElement("span");gap.className="handle gap";gap.setAttribute("aria-hidden","true");lab.insertBefore(gap,lab.firstChild)}
       });
       box.appendChild(list);tv.appendChild(box);
+      /* tap a title to close or open it; a finished section closes by itself, a new task opens it again */
+      if(!tQuery&&!focusIds){
+        var fd=today(),ids=secAll.map(function(x){return x.id});if(!foldMem||foldMem.day!==fd||!foldMem.map) foldMem={day:fd,map:{}};
+        var fk=curList+":"+sec.id;
+        var all=secAll.every(function(x){return ticked.indexOf(x.id)>=0||skipIds().indexOf(x.id)>=0}),mem=foldMem.map[fk];
+        if(mem&&ids.some(function(i){return mem.ids.indexOf(i)<0})){delete foldMem.map[fk];mem=null;foldSave()}
+        var shut=mem?mem.shut:all;
+        list.hidden=shut;if(shut) box.classList.add("secfold");
+        em.textContent=(all&&n===secAll.length?"\u2713 ":"")+n+" of "+secAll.length+(shut?" \u25b8":" \u25be");
+        h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded",String(!shut));
+        var flip=function(){foldMem.map[fk]={shut:!shut,ids:ids};foldSave();render()};
+        h.addEventListener("click",flip);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
+      }
     });
     if(tQuery&&!tv.querySelector(":scope>.sec")){var nm1=document.createElement("div");nm1.className="empty";nm1.textContent="No tasks match “"+$("tSearch").value.trim()+"”.";tv.appendChild(nm1)}
     tv.style.setProperty("--cols",String(Math.min(3,Math.max(1,tv.querySelectorAll(":scope>.sec").length))));
