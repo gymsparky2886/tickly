@@ -788,7 +788,7 @@ body.scrolled .top::after{opacity:1}
       <div class="err" id="eBk"></div>
       <div class="okmsg" id="okBk"></div>
           <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="bkClose">Close</button></div>
-<p class="appver">Version 41 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
+<p class="appver">Version 42 <button type="button" class="linkbtn" id="updCheck" hidden>Check for updates</button></p><div class="okmsg" id="updMsg" style="text-align:center"></div>
     </section>
   <div class="cfm" id="endSheet" role="dialog" aria-modal="true" aria-labelledby="esT" aria-describedby="esP" hidden><div class="cfmbox"><h3 id="esT">End your day?</h3><p id="esP"></p><div class="esbtns"><button class="btn primary" type="button" id="esMiss">Count as missed</button><button class="btn" type="button" id="esSkip">Count as skipped</button></div><div class="escx"><button class="btn" type="button" id="esNo">Cancel</button></div></div></div>
   <div class="cfm" id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT" aria-describedby="cfmP" hidden><div class="cfmbox"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="actions"><button class="btn" type="button" id="cfmNo">Cancel</button><button class="btn redfill" type="button" id="cfmYes"></button></div></div></div>
@@ -1603,15 +1603,17 @@ function renderNow(){
       box.appendChild(list);tv.appendChild(box);
       /* tap a title to close or open it; a finished section closes by itself, a new task opens it again */
       if(!tQuery&&!focusIds){
-        var fd=today(),ids=secAll.map(function(x){return x.id});if(!foldMem||foldMem.day!==fd||!foldMem.map) foldMem={day:fd,map:{}};
+        var fd=today(),ids=secAll.map(function(x){return x.id});if(!foldMem||!foldMem.map) foldMem={map:{}};
         var fk=curList+":"+sec.id;
         var all=secAll.every(function(x){return ticked.indexOf(x.id)>=0||skipIds().indexOf(x.id)>=0}),mem=foldMem.map[fk];
+        /* each section keeps its own date, so lists on different days don't clear each other */
+        if(mem&&(mem.day||foldMem.day)!==fd) mem=null;
         if(mem&&ids.some(function(i){return mem.ids.indexOf(i)<0})){delete foldMem.map[fk];mem=null;foldSave()}
         var shut=mem?mem.shut:all;
         list.hidden=shut;if(shut) box.classList.add("secfold");
         em.textContent=(all&&n===secAll.length?"\u2713 ":"")+n+" of "+secAll.length+(shut?" \u25b8":" \u25be");
         h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded",String(!shut));
-        var flip=function(){foldMem.map[fk]={shut:!shut,ids:ids};foldSave();render()};
+        var flip=function(){foldMem.map[fk]={shut:!shut,ids:ids,day:fd};foldSave();render()};
         h.addEventListener("click",flip);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
       }
     });
